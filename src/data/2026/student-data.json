@@ -4165,5 +4165,42 @@
         "local": "/student-files/2026/seulgi-choei-week-12--attention-is-all-you-need-5.png"
       }
     ]
+  },
+  {
+    "timestamp": "11/27/2026 17:16:39",
+    "studentEmail": "xwang112@pratt.edu",
+    "studentId": "xiran-wang",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "In big cities, daily life is significantly driven by productivity, tight schedules, optimisation, and pressure to continuously work with AI bots to get things done faster and better. Many people amid this productivity rarely pause to listen to themselves, step into nature, or sit with thoughts for meditation, reflection, forest bathing, or journaling. \nInspired by slow living practices and concepts such as Unscheduled Day, this project explores what happens when technology and digital devices move away from efficiency and time management to slow down, wander around in nature, and have inner listening. Instead of improving daily productivity, optimising workflows, pushing for outputs, and highly aligning with schedule, my speculative AI and LLM concepts behave as gentle prompts for slowing down, encouraging people to notice their surroundings and their inner thoughts, step outside, keep imperfect reflections, and reconnect with themselves and nature. ",
+    "credit": "Gemini and Claude for helping me with coding",
+    "uploadedFiles": "/student-files/2026/xiran-wang-week-12--attention-is-all-you-need-1.png, /student-files/2026/xiran-wang-week-12--attention-is-all-you-need-2.png, /student-files/2026/xiran-wang-week-12--attention-is-all-you-need-3.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "I've learnt more about the logic of local AI, LLM, Markov Chain, and RiTa Grammar. ",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1FcQ9aLch44ZGfye9Hdg9ATgerU4nmZaf",
+        "fileId": "1FcQ9aLch44ZGfye9Hdg9ATgerU4nmZaf",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1FcQ9aLch44ZGfye9Hdg9ATgerU4nmZaf&sz=w800",
+        "embed": "https://drive.google.com/file/d/1FcQ9aLch44ZGfye9Hdg9ATgerU4nmZaf/preview",
+        "local": "/student-files/2026/xiran-wang-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1l2mPknkW-plY1kidGHJroHt_MqqiJNIS",
+        "fileId": "1l2mPknkW-plY1kidGHJroHt_MqqiJNIS",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1l2mPknkW-plY1kidGHJroHt_MqqiJNIS&sz=w800",
+        "embed": "https://drive.google.com/file/d/1l2mPknkW-plY1kidGHJroHt_MqqiJNIS/preview",
+        "local": "/student-files/2026/xiran-wang-week-12--attention-is-all-you-need-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=11vQNCjMHM-Q0ix1nPAVDJRcuKT82RzlS",
+        "fileId": "11vQNCjMHM-Q0ix1nPAVDJRcuKT82RzlS",
+        "thumbnail": "https://drive.google.com/thumbnail?id=11vQNCjMHM-Q0ix1nPAVDJRcuKT82RzlS&sz=w800",
+        "embed": "https://drive.google.com/file/d/11vQNCjMHM-Q0ix1nPAVDJRcuKT82RzlS/preview",
+        "local": "/student-files/2026/xiran-wang-week-12--attention-is-all-you-need-3.png"
+      }
+    ]
   }
 ]
