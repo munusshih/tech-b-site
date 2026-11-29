@@ -4202,5 +4202,72 @@
         "local": "/student-files/2026/xiran-wang-week-12--attention-is-all-you-need-3.png"
       }
     ]
+  },
+  {
+    "timestamp": "11/29/2026 0:25:35",
+    "studentEmail": "ychen816@pratt.edu",
+    "studentId": "andrea-cheng",
+    "assignmentTitle": "Week 11: Generative Authorship",
+    "projectDescription": "Brainstorming outcomes for Project 3",
+    "credit": "ChatGPT, Claude",
+    "uploadedFiles": "/student-files/2026/andrea-cheng-week-11--generative-authorship-1.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "This week, I learned that designing with AI can begin with a relationship rather than a task to complete. Thinking about something to give, sell, or keep made me consider who I am making for and why the experience would matter to them. ",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1foP4QjwQOCuRYZJHWpuHeG0rVElvl-Me",
+        "fileId": "1foP4QjwQOCuRYZJHWpuHeG0rVElvl-Me",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1foP4QjwQOCuRYZJHWpuHeG0rVElvl-Me&sz=w800",
+        "embed": "https://drive.google.com/file/d/1foP4QjwQOCuRYZJHWpuHeG0rVElvl-Me/preview",
+        "local": "/student-files/2026/andrea-cheng-week-11--generative-authorship-1.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "11/29/2026 3:38:27",
+    "studentEmail": "zwang75@pratt.edu",
+    "studentId": "wendy-wang",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "A Flower That Remembers You imagines technology as something that grows alongside a relationship. Each day, someone shares a short message with a flower. The flower responds in language and changes shape according to the emotional quality of the message: joyful moments encourage it to bloom, difficult days leave it slightly wilted, and later moments of care help it recover.\nThe project is explored through three small prototypes, each with a different way of listening. A Markov chain echoes phrases from past messages. A RiTa generative grammar combines carefully chosen language into a short poem. A local Llama model reflects on a message and suggests a memory to keep. Together, these experiments ask how the method behind a response changes the feeling of being heard.\nThe flower treats memory as something layered and alive, rather than a record to replay. Its changing form becomes a small portrait of shared time: imperfect, responsive, and able to grow again.",
+    "credit": "Chat GPT, Codex",
+    "uploadedFiles": "/student-files/2026/wendy-wang-week-12--attention-is-all-you-need-1.png, /student-files/2026/wendy-wang-week-12--attention-is-all-you-need-2.png, /student-files/2026/wendy-wang-week-12--attention-is-all-you-need-3.png, /student-files/2026/wendy-wang-week-12--attention-is-all-you-need-4.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "I learned that the way a system generates language changes how it feels to be heard. A Markov chain can echo the words someone has shared, but it doesn’t understand them. A grammar can make a deliberate, consistent poem, though its patterns can feel familiar. A local language model can respond more flexibly, but it can also misread a moment. None of these methods remembers or cares in the human sense; each offers a different kind of reflection.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1-W4ZGwYsOs4LVak2HejtKIlGvA_6kqmE",
+        "fileId": "1-W4ZGwYsOs4LVak2HejtKIlGvA_6kqmE",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1-W4ZGwYsOs4LVak2HejtKIlGvA_6kqmE&sz=w800",
+        "embed": "https://drive.google.com/file/d/1-W4ZGwYsOs4LVak2HejtKIlGvA_6kqmE/preview",
+        "local": "/student-files/2026/wendy-wang-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1QCBtEdanb_siMI-EPn0hLMrqh0pByfqP",
+        "fileId": "1QCBtEdanb_siMI-EPn0hLMrqh0pByfqP",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1QCBtEdanb_siMI-EPn0hLMrqh0pByfqP&sz=w800",
+        "embed": "https://drive.google.com/file/d/1QCBtEdanb_siMI-EPn0hLMrqh0pByfqP/preview",
+        "local": "/student-files/2026/wendy-wang-week-12--attention-is-all-you-need-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1ftQiltqEBKZJGhA0VY67_CSuul1TPtJl",
+        "fileId": "1ftQiltqEBKZJGhA0VY67_CSuul1TPtJl",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1ftQiltqEBKZJGhA0VY67_CSuul1TPtJl&sz=w800",
+        "embed": "https://drive.google.com/file/d/1ftQiltqEBKZJGhA0VY67_CSuul1TPtJl/preview",
+        "local": "/student-files/2026/wendy-wang-week-12--attention-is-all-you-need-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1kiWW47GRxAxZ_QYCs2_M4ZPBglpGFy5-",
+        "fileId": "1kiWW47GRxAxZ_QYCs2_M4ZPBglpGFy5-",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1kiWW47GRxAxZ_QYCs2_M4ZPBglpGFy5-&sz=w800",
+        "embed": "https://drive.google.com/file/d/1kiWW47GRxAxZ_QYCs2_M4ZPBglpGFy5-/preview",
+        "local": "/student-files/2026/wendy-wang-week-12--attention-is-all-you-need-4.png"
+      }
+    ]
   }
 ]
