@@ -4269,5 +4269,220 @@
         "local": "/student-files/2026/wendy-wang-week-12--attention-is-all-you-need-4.png"
       }
     ]
+  },
+  {
+    "timestamp": "11/29/2026 19:12:51",
+    "studentEmail": "jlix92@pratt.edu",
+    "studentId": "jiayi-li",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "This week, I continued developing the third prototype — The Unchosen Future based on feedback from the previous class.\nDuring last week’s testing, I found that some AI-generated behaviors did not match my understanding of myself. At first, I considered this a limitation or failure of the model. However, professor suggested that these unexpected behaviors might be what makes the project interesting. Therefore, this week, instead of simply making the generated content more consistent with who I am now, I tried to give these unexpected behaviors a reason.\nI first used Carol Ryff’s six dimensions of psychological well-being to evaluate my current self before exploring alternative lives. As each imagined life develops, these six attributes change, and AI generates new experiences based on the updated attributes. I also translated the differences between these attributes and their initial values into visual distance. The greater the difference, the farther the nodes are from the actual timeline, the more transparent and blurred they become, and the more they float.\nI also added an input feature that allows me to add new life nodes at any time. I simplified the interface, improved navigation, and tried to reduce repetition in AI-generated content. However, the small local language model still struggles with repetition and narrative inconsistency.\nI began to realize that AI-generated experiences do not necessarily need to match my current understanding of myself. A different life might also mean a different self. The current challenge is to balance coherence and unpredictability, making the generated experiences both surprising and meaningful.",
+    "credit": "Claude, Carol Ryff’s Six Dimensions of Psychological Well-Being, Qwen2.5",
+    "uploadedFiles": "/student-files/2026/jiayi-li-week-13--chain-of-thoughts-1.png, /student-files/2026/jiayi-li-week-13--chain-of-thoughts-2.png, /student-files/2026/jiayi-li-week-13--chain-of-thoughts-3.png",
+    "linkToWork": "https://app.milanote.com/1XvuRg1aBoJM6E?p=abt40OhOXiF",
+    "linkToWorks": [
+      "https://app.milanote.com/1XvuRg1aBoJM6E?p=abt40OhOXiF"
+    ],
+    "linkToWorkRaw": "https://app.milanote.com/1XvuRg1aBoJM6E?p=abt40OhOXiF",
+    "certification": "Yes",
+    "weeklyResponse": "No questions at the moment. Thank you!",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1xGoFgGv6n02DozY9zOCyft23z_hHrQ_1",
+        "fileId": "1xGoFgGv6n02DozY9zOCyft23z_hHrQ_1",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1xGoFgGv6n02DozY9zOCyft23z_hHrQ_1&sz=w800",
+        "embed": "https://drive.google.com/file/d/1xGoFgGv6n02DozY9zOCyft23z_hHrQ_1/preview",
+        "local": "/student-files/2026/jiayi-li-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1m4NGQfXur1XH4q3WnXgwVyhfAbNx7Slv",
+        "fileId": "1m4NGQfXur1XH4q3WnXgwVyhfAbNx7Slv",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1m4NGQfXur1XH4q3WnXgwVyhfAbNx7Slv&sz=w800",
+        "embed": "https://drive.google.com/file/d/1m4NGQfXur1XH4q3WnXgwVyhfAbNx7Slv/preview",
+        "local": "/student-files/2026/jiayi-li-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1B1iEHMTGK_nqQhQix4Gg0RfXojQni4qc",
+        "fileId": "1B1iEHMTGK_nqQhQix4Gg0RfXojQni4qc",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1B1iEHMTGK_nqQhQix4Gg0RfXojQni4qc&sz=w800",
+        "embed": "https://drive.google.com/file/d/1B1iEHMTGK_nqQhQix4Gg0RfXojQni4qc/preview",
+        "local": "/student-files/2026/jiayi-li-week-13--chain-of-thoughts-3.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "11/30/2026 0:27:15",
+    "studentEmail": "ychen816@pratt.edu",
+    "studentId": "andrea-cheng",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "CLICK to Remember! is a one-click memory service for people leaving New York. The site is cheerful and over-eager, and it borrows Silicon Valley's language of convenience (one click, more, forever, made for sharing) to use on something that cannot be optimized: memory.\n\nVisitors write one New York memory by filling in five blanks. Three buttons then work on it, one small change per click. Remember more uses a local language model to add invented sensory details that fade until they look like the visitor's own words. Remember forever erodes the text word by word until only two remain. Make it relatable replaces personal names and details with New York clichés, leaving the originals visible and struck through. Every button does exactly what it promises, and every result moves the memory further from what really happened.\n\nAt checkout, a small printer slowly prints a service record for the visitor to tear off and keep. At its top, above every machine-made version, is the rough original that only they could have written.\n\nMade as a gift for friends leaving the city, the project asks where meaning lives when a machine can write so easily. Nothing is stored.",
+    "credit": "Claude",
+    "uploadedFiles": "/student-files/2026/andrea-cheng-week-13--chain-of-thoughts-1.png, /student-files/2026/andrea-cheng-week-13--chain-of-thoughts-2.png, /student-files/2026/andrea-cheng-week-13--chain-of-thoughts-3.png, /student-files/2026/andrea-cheng-week-13--chain-of-thoughts-4.png, /student-files/2026/andrea-cheng-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "I learned that a convincing explanation from AI can still be wrong. The texts a system retrieves, the tools it uses, and what it remembers all shape its responses. These are also design choices. For my project, I’m interested in how remembering or forgetting changes the meaning of an interaction. If AI responds to a personal memory it never experienced, what makes that response meaningful to the person receiving it?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1YwmNGLWH0t_aqtW9b1z67SkkIhXSApIm",
+        "fileId": "1YwmNGLWH0t_aqtW9b1z67SkkIhXSApIm",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1YwmNGLWH0t_aqtW9b1z67SkkIhXSApIm&sz=w800",
+        "embed": "https://drive.google.com/file/d/1YwmNGLWH0t_aqtW9b1z67SkkIhXSApIm/preview",
+        "local": "/student-files/2026/andrea-cheng-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1U4oagliGqG1_N8jrpe4PxlTMmXaQXwjE",
+        "fileId": "1U4oagliGqG1_N8jrpe4PxlTMmXaQXwjE",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1U4oagliGqG1_N8jrpe4PxlTMmXaQXwjE&sz=w800",
+        "embed": "https://drive.google.com/file/d/1U4oagliGqG1_N8jrpe4PxlTMmXaQXwjE/preview",
+        "local": "/student-files/2026/andrea-cheng-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1K-V5-GvjZMuy0u-3op1bTYlALQw0Ml4T",
+        "fileId": "1K-V5-GvjZMuy0u-3op1bTYlALQw0Ml4T",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1K-V5-GvjZMuy0u-3op1bTYlALQw0Ml4T&sz=w800",
+        "embed": "https://drive.google.com/file/d/1K-V5-GvjZMuy0u-3op1bTYlALQw0Ml4T/preview",
+        "local": "/student-files/2026/andrea-cheng-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1naARbP4MfnhMVIOPvF_jmsapQatxIfZg",
+        "fileId": "1naARbP4MfnhMVIOPvF_jmsapQatxIfZg",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1naARbP4MfnhMVIOPvF_jmsapQatxIfZg&sz=w800",
+        "embed": "https://drive.google.com/file/d/1naARbP4MfnhMVIOPvF_jmsapQatxIfZg/preview",
+        "local": "/student-files/2026/andrea-cheng-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1XoJp8L5ogPMXbbuvjM0f4Ygoc28JmneC",
+        "fileId": "1XoJp8L5ogPMXbbuvjM0f4Ygoc28JmneC",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1XoJp8L5ogPMXbbuvjM0f4Ygoc28JmneC&sz=w800",
+        "embed": "https://drive.google.com/file/d/1XoJp8L5ogPMXbbuvjM0f4Ygoc28JmneC/preview",
+        "local": "/student-files/2026/andrea-cheng-week-13--chain-of-thoughts-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "11/30/2026 14:13:28",
+    "studentEmail": "myang37@pratt.edu",
+    "studentId": "mingfu-yang",
+    "assignmentTitle": "Week 11: Generative Authorship",
+    "projectDescription": "This week, I’ve been reflecting on the significance of AI. Initially, my goal was to create something truly useful—after all, the intention was either to sell it or preserve it. But as I worked, my thoughts drifted toward themes of dystopia and utopia, leading me to question whether AI necessarily needs to be \"useful\" at all.",
+    "credit": "-",
+    "uploadedFiles": "/student-files/2026/mingfu-yang-week-11--generative-authorship-1.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "How can one create an AI that does not conform to mainstream expectations?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1We9Mg10xaAFvhbUNzEJWU6mZTl9cNlOL",
+        "fileId": "1We9Mg10xaAFvhbUNzEJWU6mZTl9cNlOL",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1We9Mg10xaAFvhbUNzEJWU6mZTl9cNlOL&sz=w800",
+        "embed": "https://drive.google.com/file/d/1We9Mg10xaAFvhbUNzEJWU6mZTl9cNlOL/preview",
+        "local": "/student-files/2026/mingfu-yang-week-11--generative-authorship-1.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "11/30/2026 14:43:43",
+    "studentEmail": "myang37@pratt.edu",
+    "studentId": "mingfu-yang",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "Following the feedback I received last week, I’ve delved further into the concepts of death and \"nothingness\" in the context of generative AI. I explored the meaning of death and considered the idea of ​​a \"death bot\"—but I decided to head in the exact opposite direction. This led me to create a few \"useless\" AIs. For the first—a eulogy generator for AIs—I felt that in an era where emotional bonds between users and AIs are deepening, some people might naturally want to mourn an AI that has \"died.\" For the second project, I set out with the goal of \"creating something that turns things into nothing.\" The result is a model that changes absolutely nothing, save for providing a bit of warmth to the little character operating a virtual paper shredder. For the third project, I crafted a prompt that turns an existing AI agent into a system for \"conversing\" with a deceased celebrity. This project acts as a counterpoint to the \"Thanabot\"; I believe that death shouldn't be defined solely as the antithesis of life—it carries its own inherent meaning. There’s a distinct, emergent humor when someone approaches the AI ​​with a sense of pilgrimage, only to be met with a description of the potential state of the deceased’s physical remains—a collision between ideal and reality. I quite enjoy that feeling.",
+    "credit": "BenchLM. (n.d.). AI model deprecations, in one calendar. Retrieved November 30, 2026, from https://benchlm.ai/deprecations\n\n久堤. (2026, July 29). 死亡机器人、哀悼伦理与负责任人工智能的部门差异. 神經炎 Neuritis. https://neuritis.org/paper-digest/thanabots-mourning-ethics-responsible-ai-sectors/\n\nVojtechova, L. (2026, November 21). AI models discontinued in 2026: The running list. Fello AI. https://felloai.com/ai-models-discontinued/\n\nChat GPT",
+    "uploadedFiles": "/student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-1.png, /student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-2.png, /student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-3.png, /student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-4.png",
+    "linkToWork": "https://app.milanote.com/1XvG4G1U9z262A?p=hfvE09coL0L",
+    "linkToWorks": [
+      "https://app.milanote.com/1XvG4G1U9z262A?p=hfvE09coL0L"
+    ],
+    "linkToWorkRaw": "https://app.milanote.com/1XvG4G1U9z262A?p=hfvE09coL0L",
+    "certification": "Yes",
+    "weeklyResponse": "What are the things that AI cannot do?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=17bJ9r3I6R5OUJAXd096Q-sTDrbxEpm1c",
+        "fileId": "17bJ9r3I6R5OUJAXd096Q-sTDrbxEpm1c",
+        "thumbnail": "https://drive.google.com/thumbnail?id=17bJ9r3I6R5OUJAXd096Q-sTDrbxEpm1c&sz=w800",
+        "embed": "https://drive.google.com/file/d/17bJ9r3I6R5OUJAXd096Q-sTDrbxEpm1c/preview",
+        "local": "/student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1MsjkHtRkSoPnzou8UET93197Zq3EpktA",
+        "fileId": "1MsjkHtRkSoPnzou8UET93197Zq3EpktA",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1MsjkHtRkSoPnzou8UET93197Zq3EpktA&sz=w800",
+        "embed": "https://drive.google.com/file/d/1MsjkHtRkSoPnzou8UET93197Zq3EpktA/preview",
+        "local": "/student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1zmzcB6AOR_dn3ted80oaTh5Syw0FJiYn",
+        "fileId": "1zmzcB6AOR_dn3ted80oaTh5Syw0FJiYn",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1zmzcB6AOR_dn3ted80oaTh5Syw0FJiYn&sz=w800",
+        "embed": "https://drive.google.com/file/d/1zmzcB6AOR_dn3ted80oaTh5Syw0FJiYn/preview",
+        "local": "/student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1TnaUY53QoWfzCVgmIhLP0B78C2cWcg0J",
+        "fileId": "1TnaUY53QoWfzCVgmIhLP0B78C2cWcg0J",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1TnaUY53QoWfzCVgmIhLP0B78C2cWcg0J&sz=w800",
+        "embed": "https://drive.google.com/file/d/1TnaUY53QoWfzCVgmIhLP0B78C2cWcg0J/preview",
+        "local": "/student-files/2026/mingfu-yang-week-12--attention-is-all-you-need-4.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "11/30/2026 15:51:36",
+    "studentEmail": "myang37@pratt.edu",
+    "studentId": "mingfu-yang",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "Remains is a web-based conversation system for addressing famous people who have died. Visitors type a name and a question into a familiar chatbot interface, such as \"Julius Caesar, do you like Labubu?\", but the person never answers. Instead, a language model acting as a \"postmortem material simulation machine\" estimates what physically remains of them today: how they died, how their body was buried or lost, and what state that matter is in now. It then forces the matter to speak, translating its imagined condition into one short, meaningless sound: a bubbling glub, a dry sshh, a cracking krr... krk. Because each person died only once, each has only one reply, whatever they are asked. Clicking the sound reveals a brief factual record of the death, drawn from Wikipedia and Wikidata.\n\nThe project responds to a moment when AI is increasingly used to \"bring back\" the dead as fluent chatbots willing to comment on anything. Remains refuses that fantasy. It borrows the interface we now trust for answers and returns only what a body can actually offer: matter, time and silence. The absurd, contemporary questions widen the gap between what we ask of the past and what the past can give back, and that gap is the work. The project extends into a book, Thus Spoke Shakespeare, which collects fifty-one questions put to William Shakespeare and the single sound his remains return to all of them.",
+    "credit": "Claude",
+    "uploadedFiles": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-1.png, /student-files/2026/mingfu-yang-week-13--chain-of-thoughts-2.png, /student-files/2026/mingfu-yang-week-13--chain-of-thoughts-3.png, /student-files/2026/mingfu-yang-week-13--chain-of-thoughts-4.png, /student-files/2026/mingfu-yang-week-13--chain-of-thoughts-5.mp4",
+    "linkToWork": "https://docs.google.com/document/d/1gu23wyWRbbH6NBwV5f5hDOlmtEaJuwVnxUHneUw2-bY/edit?usp=sharing",
+    "linkToWorks": [
+      "https://docs.google.com/document/d/1gu23wyWRbbH6NBwV5f5hDOlmtEaJuwVnxUHneUw2-bY/edit?usp=sharing"
+    ],
+    "linkToWorkRaw": "https://docs.google.com/document/d/1gu23wyWRbbH6NBwV5f5hDOlmtEaJuwVnxUHneUw2-bY/edit?usp=sharing",
+    "certification": "Yes",
+    "weeklyResponse": "William Shakespeare, would you enjoy reading web novels?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1TTMJ5xNA_SX4DthvZtexTDmTFb8aOXWZ",
+        "fileId": "1TTMJ5xNA_SX4DthvZtexTDmTFb8aOXWZ",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1TTMJ5xNA_SX4DthvZtexTDmTFb8aOXWZ&sz=w800",
+        "embed": "https://drive.google.com/file/d/1TTMJ5xNA_SX4DthvZtexTDmTFb8aOXWZ/preview",
+        "local": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1l_hIpMSVEKaoo1rpjgGN9NH_PWlJ_5PZ",
+        "fileId": "1l_hIpMSVEKaoo1rpjgGN9NH_PWlJ_5PZ",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1l_hIpMSVEKaoo1rpjgGN9NH_PWlJ_5PZ&sz=w800",
+        "embed": "https://drive.google.com/file/d/1l_hIpMSVEKaoo1rpjgGN9NH_PWlJ_5PZ/preview",
+        "local": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1eWkY7uLyFK5J90Zx9Z0uMtN1TIQV1QgE",
+        "fileId": "1eWkY7uLyFK5J90Zx9Z0uMtN1TIQV1QgE",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1eWkY7uLyFK5J90Zx9Z0uMtN1TIQV1QgE&sz=w800",
+        "embed": "https://drive.google.com/file/d/1eWkY7uLyFK5J90Zx9Z0uMtN1TIQV1QgE/preview",
+        "local": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1cQcEpVohp55ZOXdx32LAtLgjQB6fj8hO",
+        "fileId": "1cQcEpVohp55ZOXdx32LAtLgjQB6fj8hO",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1cQcEpVohp55ZOXdx32LAtLgjQB6fj8hO&sz=w800",
+        "embed": "https://drive.google.com/file/d/1cQcEpVohp55ZOXdx32LAtLgjQB6fj8hO/preview",
+        "local": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=16y9smHEHoIMd8d8LPGdG2jirJ9j9MgaL",
+        "fileId": "16y9smHEHoIMd8d8LPGdG2jirJ9j9MgaL",
+        "thumbnail": "https://drive.google.com/thumbnail?id=16y9smHEHoIMd8d8LPGdG2jirJ9j9MgaL&sz=w800",
+        "embed": "https://drive.google.com/file/d/16y9smHEHoIMd8d8LPGdG2jirJ9j9MgaL/preview",
+        "local": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-5.mp4"
+      }
+    ]
   }
 ]
