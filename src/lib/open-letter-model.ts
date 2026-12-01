@@ -1,3 +1,4 @@
+import { createModelQueue } from './open-letter-model-queue.js';
 // All requests stay on this computer. The dev proxy avoids Llama App's CORS restrictions.
 let base = 'http://127.0.0.1:9931';
 const localPreview = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
@@ -48,19 +49,7 @@ export function modelDiagnostics(error: unknown) {
   ].join('\n');
 }
 const completed = new Map<string, string>();
-let running = 0;
-const pending: (() => void)[] = [];
-async function acquire(signal: AbortSignal) {
-  if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-  if (running >= 2) await new Promise<void>((resolve, reject) => {
-    const next = () => { signal.removeEventListener('abort', abort); running++; resolve(); };
-    const abort = () => { const at = pending.indexOf(next); if (at >= 0) pending.splice(at, 1); reject(new DOMException('Aborted', 'AbortError')); };
-    pending.push(next); signal.addEventListener('abort', abort, { once: true });
-  });
-  else running++;
-  if (signal.aborted) { releaseSlot(); throw new DOMException('Aborted', 'AbortError'); }
-}
-function releaseSlot() { running--; pending.shift()?.(); }
+const acquire = createModelQueue(2);
 
 async function request(path: string, body?: unknown, signal?: AbortSignal) {
   lastEndpoint = base + path;
@@ -95,15 +84,15 @@ export const translationLanguages = [
 ];
 
 async function streamCompletion(messages: { role: string; content: string }[], onToken: (token: string, reset?: boolean) => void, signal: AbortSignal, maxTokens = 180, targetLanguage = '') {
-  const key = JSON.stringify(messages);
+  const id = await model(Boolean(targetLanguage));
+  const key = JSON.stringify([base, id, messages]);
   if (completed.has(key)) { onToken(completed.get(key)!, true); return; }
-  await acquire(signal);
+  const release = await acquire(base + id, signal);
   try {
     for (let attempt = 0; attempt < 2; attempt++) {
       let output = '', finish = '';
       try {
         if (attempt) onToken('', true);
-        const id = await model(Boolean(targetLanguage));
         lastModel = id;
         const response = await request('/v1/chat/completions', {
           model: id, stream: true, reasoning_effort: 'low', temperature: .1, max_tokens: maxTokens * (attempt + 1), thinking_budget_tokens: 0, chat_template_kwargs: { enable_thinking: false }, messages,
@@ -151,7 +140,7 @@ async function streamCompletion(messages: { role: string; content: string }[], o
         modelCatalog = undefined;
       }
     }
-  } finally { releaseSlot(); }
+  } finally { release(); }
 }
 
 export function translateLine(text: string, language: string, onToken: (token: string, reset?: boolean) => void, signal: AbortSignal) {
