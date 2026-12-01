@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "letter:connect": "node scripts/open-letter-local-bridge.mjs",
     "build": "astro build",
     "build:static": "astro build",
     "build:sync": "npm run sync && astro build",
