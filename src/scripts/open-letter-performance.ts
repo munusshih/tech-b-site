@@ -365,7 +365,7 @@ function makePassage(cue: Cue) {
       glyph.append(letter);
     }
     span.append(glyph);
-    span.addEventListener('click', () => { if (wordKey.length > 2) openDefinition(normalizeTerm(word.text), score[active], generation); });
+    span.addEventListener('click', () => { if (wordKey.length > 2) openDefinition(normalizeTerm(word.text), score[active], generation, true); });
     span.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); span.click(); } });
     paragraph.append(span);
   });
@@ -396,14 +396,22 @@ function makePassage(cue: Cue) {
   }
   return passage;
 }
-function openDefinition(word: string, cue: Cue, id: number) {
-  definitionRequest?.abort(); definitionElement?.remove();
-  stage.querySelectorAll('.context-image').forEach(image => { gsap.killTweensOf(image); image.remove(); });
-  const words = [word, ...selectDefinitionWords(cue, 3).filter(item => item.toLowerCase() !== word.toLowerCase())].slice(0, 3);
-  const controller = new AbortController(); definitionRequest = controller;
-  const panel = document.createElement('aside'); panel.className = 'definition';
-  panel.setAttribute('aria-label', 'Live definitions and Wikipedia sources');
-  definitionElement = panel; stage.append(panel);
+function openDefinition(word: string, cue: Cue, id: number, append = false) {
+  const existing = append && definitionElement?.isConnected;
+  if (!existing) {
+    definitionRequest?.abort(); definitionElement?.remove();
+    stage.querySelectorAll('.context-image').forEach(image => { gsap.killTweensOf(image); image.remove(); });
+    definitionRequest = new AbortController();
+    definitionElement = document.createElement('aside'); definitionElement.className = 'definition';
+    definitionElement.setAttribute('aria-label', 'Live definitions and Wikipedia sources');
+    stage.append(definitionElement);
+  }
+  const panel = definitionElement!;
+  const controller = definitionRequest!;
+  const shown = new Set([...panel.querySelectorAll('.definition-term')].map(item => item.textContent!.toLowerCase()));
+  const candidates = append ? [word] : [word, ...selectDefinitionWords(cue, 3).filter(item => item.toLowerCase() !== word.toLowerCase())].slice(0, 3);
+  const words = candidates.filter(term => !shown.has(term.toLowerCase()));
+  if (!words.length) return;
   const cards = words.map(term => {
     const card = document.createElement('section'); card.className = 'definition-card';
     const header = document.createElement('div'); header.className = 'definition-heading';
@@ -418,14 +426,17 @@ function openDefinition(word: string, cue: Cue, id: number) {
     card.append(header, content, state); panel.append(card);
     return { term, card, content, state };
   });
-  stage.querySelectorAll('.word').forEach(element => element.classList.toggle('selected-word', words.some(term => normalizeTerm(element.querySelector('.word-glyph')?.textContent || '').toLowerCase() === term.toLowerCase())));
+  if (existing) panel.scrollTop = panel.scrollHeight;
+  const allTerms = [...shown, ...words.map(term => term.toLowerCase())];
+  stage.querySelectorAll('.word').forEach(element => element.classList.toggle('selected-word', allTerms.some(term => normalizeTerm(element.querySelector('.word-glyph')?.textContent || '').toLowerCase() === term.toLowerCase())));
   const budget = imageBudget(cue.text);
-  let imagesAdded = 0;
-  let archivesPending = Boolean(budget);
+  let imagesAdded = stage.querySelectorAll('.context-image').length;
+  let archivesPending = !existing && Boolean(budget);
   const wikiQueue: WikiImage[] = [];
   function displayImages(images: WikiImage[]) {
     if (id !== generation || controller.signal.aborted) return;
             for (const item of images) {
+              imagesAdded = stage.querySelectorAll('.context-image').length;
               if (imagesAdded >= budget) break;
               const slot = imagesAdded++;
               const figure = document.createElement('figure'); figure.className = 'context-image';
@@ -458,7 +469,7 @@ function openDefinition(word: string, cue: Cue, id: number) {
               }
             }
   }
-  if (budget) void retrieveArchiveImages(cue.text, budget, controller.signal, (stats[cue.text]?.appearances || 1) - 1).then(images => {
+  if (budget && !existing) void retrieveArchiveImages(cue.text, budget, controller.signal, (stats[cue.text]?.appearances || 1) - 1).then(images => {
     // Reserve room for both archival photos and Wikipedia's article images.
     displayImages(images.slice(0, Math.max(1, budget - 1)));
     archivesPending = false;
