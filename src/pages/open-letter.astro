@@ -17,12 +17,12 @@ const score = createLetterScore(openLetter.text);
     <dialog id="ai-connection" aria-labelledby="ai-connection-title" aria-describedby="ai-connection-intro">
       <form id="ai-connection-form">
         <h1 id="ai-connection-title">Before we begin</h1>
-        <p id="ai-connection-intro">This letter is also a live experiment: one local model translates as we read, while another defines words in context. Watch how they interpret—and sometimes misinterpret—the same text.</p>
+        <p id="ai-connection-intro">We’ve spent the semester trying to understand these tools by making things with them. This letter is one more thing to try. Connect your local models to translate it and define words as we read, or continue without them.</p>
         <label for="ai-model">Translation model</label>
         <select id="ai-model" disabled><option>Looking for local models…</option></select>
         <label for="ai-definition-model">Definition model</label>
         <select id="ai-definition-model" disabled><option>Looking for local models…</option></select>
-        <p class="connection-note">Suggested: a larger model for translation, a smaller one for definitions. You can use the same model for both.</p>
+        <p class="connection-note">You can choose the same model for both.</p>
         <details class="connection-settings">
           <summary>Connection settings</summary>
           <div class="connection-server-heading"><label for="ai-endpoint">Server address</label><button id="ai-search" type="button">Search again</button></div>
