@@ -14,6 +14,20 @@ const score = createLetterScore(openLetter.text);
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+TC:wght@400&family=Noto+Serif+KR:wght@400&family=Noto+Serif+Devanagari:wght@400&display=swap" />
   </head>
   <body>
+    <dialog id="ai-connection" aria-labelledby="ai-connection-title">
+      <form id="ai-connection-form">
+        <h1 id="ai-connection-title">Before we begin</h1>
+        <p>Connect a local AI server for live translations and definitions, or enjoy the letter without AI.</p>
+        <label for="ai-endpoint">Local server address</label>
+        <input id="ai-endpoint" type="url" value="http://127.0.0.1:9931" spellcheck="false" required />
+        <p class="connection-note">Open Llama App or another OpenAI-compatible local server. Allow this website’s origin in its connection settings.</p>
+        <p id="ai-connection-status" role="status" aria-live="polite"></p>
+        <div class="connection-actions">
+          <button id="ai-connect" type="submit">Connect local AI</button>
+          <button id="ai-skip" type="button">Continue without AI</button>
+        </div>
+      </form>
+    </dialog>
     <a id="back" href="/week-14/">Go Back</a>
     <main id="stage" aria-label="Open letter" data-cue="0">
       <svg class="paper-texture" width="100%" height="100%" aria-hidden="true">
@@ -107,6 +121,18 @@ const score = createLetterScore(openLetter.text);
   #image-archive a { display: block; flex: 0 0 auto; height: 38px; }
   #image-archive img { display: block; width: 48px; height: 38px; object-fit: cover; }
   #image-archive a:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+  #ai-connection { width: min(460px,90vw); padding: 30px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  #ai-connection::backdrop { background: rgb(57 45 47 / .6); }
+  #ai-connection h1 { margin: 0 0 14px; font: 400 44px/.95 var(--font-display); letter-spacing: -.04em; }
+  #ai-connection p { font: 14px/1.4 var(--font-body); }
+  #ai-connection label { display: block; margin: 24px 0 8px; font: 11px/1.3 monospace; }
+  #ai-endpoint { width: 100%; padding: 10px; border: 1px solid var(--ink); border-radius: 0; color: var(--ink); background: transparent; font: 13px/1.4 monospace; }
+  #ai-connection .connection-note { font-size: 11px; opacity: .75; }
+  #ai-connection-status:empty { display: none; }
+  .connection-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .connection-actions button { border: 1px solid var(--ink); border-radius: 0; padding: 10px 12px; cursor: pointer; font: 12px/1.3 var(--font-body); background: var(--ink); color: var(--paper); }
+  .connection-actions #ai-skip { background: transparent; color: var(--ink); }
+  .connection-actions button:disabled { opacity: .5; cursor: wait; }
   .model-debug { position: fixed; right: 1.5vw; bottom: 76px; z-index: 300; max-width: 340px; max-height: 60vh; overflow: auto; padding: 9px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 11px/1.4 var(--font-body); }
   .model-debug[hidden] { display: none; }
   .model-debug summary { cursor: pointer; }

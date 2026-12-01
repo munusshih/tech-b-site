@@ -1,10 +1,20 @@
 // All requests stay on this computer. The dev proxy avoids Llama App's CORS restrictions.
-const base = 'http://127.0.0.1:9931';
+let base = 'http://127.0.0.1:9931';
 const localPreview = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 type LocalModel = { id: string; tags?: string[]; status?: { value: string } };
 let modelCatalog: Promise<LocalModel[]> | undefined;
 let lastModel = 'Not selected yet';
 let lastEndpoint = base + '/v1/models';
+export async function connectLocalModel(endpoint: string) {
+  const url = new URL(endpoint);
+  if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) {
+    throw new Error('Enter a local HTTP server address, such as http://127.0.0.1:9931.');
+  }
+  base = url.origin;
+  modelCatalog = undefined;
+  completed.clear();
+  return model(true);
+}
 export function modelDiagnostics(error: unknown) {
   const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
   return [

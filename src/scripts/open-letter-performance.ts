@@ -3,12 +3,44 @@ import type { WikiImage } from '../lib/open-letter-wikipedia';
 import { motifFor } from '../lib/open-letter-motifs.js';
 import { normalizeTerm } from '../lib/open-letter-phrases.js';
 import { gsap } from 'gsap';
-import { defineWord, translateLine, translationLanguages, modelDiagnostics } from '../lib/open-letter-model';
+import { defineWord, translateLine, translationLanguages, modelDiagnostics, connectLocalModel } from '../lib/open-letter-model';
 import { imageBudget, passageTreatment, passageHash, isImageTopic } from '../lib/open-letter-images.js';
 import { retrieveContext, retrieveImages } from '../lib/open-letter-wikipedia';
 import { selectDefinitionWord, selectDefinitionWords } from '../lib/open-letter-keywords.js';
 type Cue = { text: string; words: { text: string; before: string; kind: string; tag: string; emphasis?: string }[] };
 type PassageStats = { appearances: number; translations: number; languages: Record<string, number> };
+let aiEnabled = false;
+const connectionDialog = document.querySelector<HTMLDialogElement>('#ai-connection')!;
+async function chooseConnection(): Promise<void> {
+  const form = document.querySelector<HTMLFormElement>('#ai-connection-form')!;
+  const endpoint = document.querySelector<HTMLInputElement>('#ai-endpoint')!;
+  const connect = document.querySelector<HTMLButtonElement>('#ai-connect')!;
+  const skip = document.querySelector<HTMLButtonElement>('#ai-skip')!;
+  const status = document.querySelector<HTMLElement>('#ai-connection-status')!;
+  connectionDialog.showModal();
+  return new Promise(resolve => {
+    let finished = false;
+    const finish = (enabled: boolean) => {
+      finished = true; aiEnabled = enabled;
+      connectionDialog.close(); resolve();
+    };
+    skip.addEventListener('click', () => finish(false), { once: true });
+    connectionDialog.addEventListener('cancel', event => { event.preventDefault(); finish(false); });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (connect.disabled || finished) return;
+      connect.disabled = true; status.textContent = 'Connecting…';
+      try {
+        await connectLocalModel(endpoint.value);
+        if (!finished) finish(true);
+      } catch (error) {
+        if (finished) return;
+        const detail = error instanceof Error ? error.message : String(error);
+        status.textContent = `Could not connect: ${detail}. Check that the server is running and allows ${location.origin}. You can also continue without AI.`;
+      } finally { connect.disabled = false; }
+    });
+  });
+}
 const statsKey = 'open-letter-performance-counts-v1';
 const wordStatsKey = 'open-letter-word-counts-v1';
 let wordCounts: Record<string, number> = {};
@@ -406,6 +438,11 @@ function openDefinition(word: string, cue: Cue, id: number) {
           });
         }
       }
+      if (!aiEnabled) {
+        content.textContent = source?.extract.match(/[^.!?]+[.!?]/)?.[0] || '';
+        state.textContent = source ? 'Wikipedia excerpt' : '';
+        return;
+      }
       state.textContent = 'writing…';
       let full = '';
       try {
@@ -432,6 +469,7 @@ function writeTranslations(text: string, id: number) {
   field.setAttribute('aria-hidden', 'true');
   translationField = field;
   stage.append(field);
+  if (!aiEnabled) { stage.dataset.translation = 'disabled'; return; }
   const outputs = translationLanguages.map(language => {
     const column = document.createElement('div');
     column.className = 'translation-voice';
@@ -504,6 +542,7 @@ function show(index: number) {
   writeTranslations(score[active].text, generation);
 }
 document.addEventListener('keydown', event => {
+  if (connectionDialog.open || active < 0) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   if (['ArrowUp', 'ArrowDown'].includes(event.key) || event.key.toLowerCase() === 'i') { event.preventDefault(); document.documentElement.dataset.inverted = String(document.documentElement.dataset.inverted !== 'true'); return; }
   if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
@@ -513,6 +552,7 @@ document.addEventListener('keydown', event => {
 });
 let resizeTimer: ReturnType<typeof setTimeout>;
 window.addEventListener('resize', () => {
+  if (active < 0) return;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     passages.forEach(remove); passages = []; current = undefined;
@@ -521,6 +561,7 @@ window.addEventListener('resize', () => {
 });
 window.addEventListener('pagehide', () => { translation?.abort(); definitionRequest?.abort(); });
 async function start() {
+  await chooseConnection();
   await document.fonts.ready;
   stage.querySelector('.opening')?.remove();
   show(0);
