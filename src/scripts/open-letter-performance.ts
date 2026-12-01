@@ -45,7 +45,7 @@ async function chooseConnection(): Promise<void> {
         select.disabled = false; select.value = result.suggested;
       }
       ready = true; connect.textContent = 'Begin with local AI';
-      status.textContent = 'Connected. Your local models are ready to choose.';
+      status.textContent = '';
     }
     async function scan() {
       if (searching || finished) return;
@@ -62,7 +62,7 @@ async function chooseConnection(): Promise<void> {
           const address = found.includes(endpoint.value) ? endpoint.value : found[0];
           endpoint.value = address; await loadModels(address);
         } else {
-          reset(); status.textContent = 'No local server found. Start it in Llama App, search again, or continue without AI.';
+          reset(); status.textContent = 'No local server found. Check connection settings, or continue without AI.';
         }
       } catch (error) { if (!finished) status.textContent = `Could not connect: ${error instanceof Error ? error.message : error}`; }
       finally { searching = false; search.disabled = false; connect.disabled = false; }

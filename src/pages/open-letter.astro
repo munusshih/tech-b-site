@@ -16,26 +16,28 @@ const score = createLetterScore(openLetter.text);
   <body>
     <dialog id="ai-connection" aria-labelledby="ai-connection-title" aria-describedby="ai-connection-intro">
       <form id="ai-connection-form">
-        <span class="connection-kicker">An open letter</span>
         <h1 id="ai-connection-title">Before we begin</h1>
-        <p id="ai-connection-intro">Add live translations and definitions with a model running on your computer. No OpenAI account, API key, or paid API tokens are used.</p>
-        <div class="connection-server-heading"><label for="ai-endpoint">Local AI server</label><button id="ai-search" type="button">Search again</button></div>
-        <input id="ai-endpoint" type="url" value="http://127.0.0.1:9931" list="ai-servers" spellcheck="false" required aria-describedby="ai-server-help" />
-        <datalist id="ai-servers"></datalist>
-        <p class="connection-note" id="ai-server-help">Open Llama App and start its local server. We’ll look for it automatically, or you can enter its address.</p>
-        <div class="connection-models">
-          <label for="ai-model">Model</label>
-          <select id="ai-model" disabled><option>Looking for local models…</option></select>
-          <p class="connection-note">One model handles both translations and definitions. Larger multilingual models usually translate better.</p>
-          <label class="connection-toggle"><input id="ai-separate-models" type="checkbox" /> Use a different model for definitions</label>
+        <p id="ai-connection-intro">Use local AI for live translations and definitions, or read without it.</p>
+        <label for="ai-model">Local model</label>
+        <select id="ai-model" disabled><option>Looking for local models…</option></select>
+        <details class="connection-settings">
+          <summary>Connection settings</summary>
+          <div class="connection-server-heading"><label for="ai-endpoint">Server address</label><button id="ai-search" type="button">Search again</button></div>
+          <input id="ai-endpoint" type="url" value="http://127.0.0.1:9931" list="ai-servers" spellcheck="false" required />
+          <datalist id="ai-servers"></datalist>
+          <label class="connection-toggle"><input id="ai-separate-models" type="checkbox" /> Separate model for definitions</label>
           <div id="ai-definition-choice" hidden><label for="ai-definition-model">Definition model</label><select id="ai-definition-model" disabled></select></div>
-        </div>
+          <details class="connection-help">
+            <summary>Connection help</summary>
+            <p class="connection-note">Start a local server in Llama App, then search again. If it’s blocked, allow this website in the server’s connection settings.</p>
+            <p class="connection-note">One model can handle both tasks. Larger multilingual models usually translate better. No OpenAI account, API key, or paid API tokens are used.</p>
+          </details>
+        </details>
         <p id="ai-connection-status" role="status" aria-live="polite"></p>
         <div class="connection-actions">
           <button id="ai-connect" type="submit">Connect local AI</button>
           <button id="ai-skip" type="button">Continue without AI</button>
         </div>
-        <p class="connection-note connection-skip-note">No local model? The letter, images, and generative visuals still work.</p>
       </form>
     </dialog>
     <a id="back" href="/week-14/">Go Back</a>
@@ -131,14 +133,17 @@ const score = createLetterScore(openLetter.text);
   #image-archive a { display: block; flex: 0 0 auto; height: 38px; }
   #image-archive img { display: block; width: 48px; height: 38px; object-fit: cover; }
   #image-archive a:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
-  #ai-connection { width: min(540px,90vw); max-height: 92vh; padding: 32px 36px 24px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  #ai-connection { width: min(480px,90vw); max-height: 92vh; padding: 30px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
   #ai-connection::backdrop { background: rgb(57 45 47 / .6); backdrop-filter: blur(5px); }
-  .connection-kicker { display: block; margin-bottom: 18px; font: 10px/1 monospace; letter-spacing: .08em; text-transform: uppercase; }
-  #ai-connection h1 { margin: 0 0 16px; font: 400 54px/.95 var(--font-display); letter-spacing: -.045em; }
+  #ai-connection h1 { margin: 0 0 16px; font: 400 48px/.95 var(--font-display); letter-spacing: -.045em; }
   #ai-connection p { font: 13px/1.45 var(--font-body); margin: 10px 0; }
   #ai-connection label { display: block; margin: 18px 0 8px; font: 11px/1.3 monospace; }
   #ai-endpoint, #ai-connection select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid color-mix(in srgb,var(--ink) 50%,transparent); border-radius: 0; color: var(--ink); background: var(--paper); font: 12px/1.4 monospace; }
   #ai-connection select:disabled { opacity: .55; }
+  .connection-settings { margin-top: 18px; }
+  .connection-settings > summary, .connection-help > summary { width: fit-content; cursor: pointer; font: 12px/1.4 var(--font-body); }
+  .connection-help { margin-top: 16px; }
+  .connection-help > summary { font-size: 11px; }
   .connection-server-heading { display: flex; justify-content: space-between; align-items: baseline; }
   #ai-search { border: 0; padding: 4px 0; background: transparent; color: var(--ink); font: 11px/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   #ai-connection .connection-note { font-size: 11px; opacity: .75; }
@@ -151,7 +156,6 @@ const score = createLetterScore(openLetter.text);
   .connection-actions #ai-skip { background: transparent; color: var(--ink); }
   #ai-connection button:disabled { opacity: .5; cursor: wait; }
   #ai-connection :is(button,input,select):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  #ai-connection .connection-skip-note { margin-top: 12px; text-align: center; }
   .model-debug { position: fixed; right: 1.5vw; bottom: 76px; z-index: 300; max-width: 340px; max-height: 60vh; overflow: auto; padding: 9px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 11px/1.4 var(--font-body); }
   .model-debug[hidden] { display: none; }
   .model-debug summary { cursor: pointer; }
