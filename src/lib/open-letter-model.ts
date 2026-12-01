@@ -1,8 +1,9 @@
-import { createModelQueue } from './open-letter-model-queue.js';
+import { createModelQueue, planCompletion } from './open-letter-model-queue.js';
 // All requests stay on this computer. The dev proxy avoids Llama App's CORS restrictions.
 let base = 'http://127.0.0.1:9931';
 const localPreview = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-type LocalModel = { id: string; tags?: string[]; status?: { value: string } };
+type LocalModel = { id: string; tags?: string[]; meta?: { n_ctx?: number }; status?: { value: string; args?: string[] } };
+const contexts = new Map<string, number>();
 let modelCatalog: Promise<LocalModel[]> | undefined;
 let translationChoice = '';
 let definitionChoice = '';
@@ -49,7 +50,9 @@ export function modelDiagnostics(error: unknown) {
   ].join('\n');
 }
 const completed = new Map<string, string>();
-const acquire = createModelQueue(2);
+// Submit all five languages together so the local server can batch them.
+// Definitions keep their own smaller pool unless the same model is selected.
+const acquire = createModelQueue(key => key === base + translationChoice ? 5 : 2, key => Math.floor((contexts.get(key) || 8192) * .75));
 
 async function request(path: string, body?: unknown, signal?: AbortSignal) {
   lastEndpoint = base + path;
@@ -64,6 +67,13 @@ async function model(multilingual = false) {
     return data.filter((item: LocalModel) => !item.tags || item.tags.includes('chat'));
   }).catch(error => { modelCatalog = undefined; throw error; });
   const chat = await modelCatalog;
+  for (const item of chat) {
+    const args = item.status?.args || [];
+    const configured = Number(args[args.indexOf('--ctx-size') + 1]);
+    // Use the runtime context, not the much larger advertised training window.
+    const runtime = item.meta?.n_ctx || (Number.isFinite(configured) && configured > 0 ? configured : 8192);
+    contexts.set(base + item.id, runtime);
+  }
   const choice = multilingual ? translationChoice : definitionChoice;
   if (choice) {
     if (!chat.some(item => item.id === choice)) throw new Error('The selected model is no longer available. Refresh to reconnect.');
@@ -87,7 +97,8 @@ async function streamCompletion(messages: { role: string; content: string }[], o
   const id = await model(Boolean(targetLanguage));
   const key = JSON.stringify([base, id, messages]);
   if (completed.has(key)) { onToken(completed.get(key)!, true); return; }
-  const release = await acquire(base + id, signal);
+  const plan = planCompletion(messages, maxTokens, contexts.get(base + id) || 8192);
+  const release = await acquire(base + id, signal, plan.weight);
   try {
     for (let attempt = 0; attempt < 2; attempt++) {
       let output = '', finish = '';
@@ -95,7 +106,7 @@ async function streamCompletion(messages: { role: string; content: string }[], o
         if (attempt) onToken('', true);
         lastModel = id;
         const response = await request('/v1/chat/completions', {
-          model: id, stream: true, reasoning_effort: 'low', temperature: .1, max_tokens: maxTokens * (attempt + 1), thinking_budget_tokens: 0, chat_template_kwargs: { enable_thinking: false }, messages,
+          model: id, stream: true, reasoning_effort: 'low', temperature: .1, max_tokens: Math.min(maxTokens * (attempt + 1), plan.outputRoom), thinking_budget_tokens: 0, chat_template_kwargs: { enable_thinking: false }, messages,
         }, signal);
         if (!response.ok || !response.body) throw new Error(`Local model HTTP ${response.status}`);
         const reader = response.body.getReader();
