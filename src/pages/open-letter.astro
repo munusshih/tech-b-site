@@ -11,7 +11,7 @@ const score = createLetterScore(openLetter.text);
     <title>{openLetter.title}</title>
     <meta name="description" content="An open letter to my Technology B students, from Munus Shih." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+TC:wght@400&family=Noto+Serif+KR:wght@400&family=Noto+Serif+Devanagari:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400&family=Noto+Serif+TC:wght@400&family=Noto+Serif+KR:wght@400&family=Noto+Serif+Devanagari:wght@400&display=swap" />
   </head>
   <body>
     <dialog id="ai-connection" aria-labelledby="ai-connection-title" aria-describedby="ai-connection-intro">
@@ -89,7 +89,7 @@ const score = createLetterScore(openLetter.text);
   .passage.writing .word.is-annotated { --reveal: 0%; }
   .word.is-annotated::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--ink); pointer-events: none; }
   .emphasis-italic { font-style: italic; }
-  .emphasis-strong { font-family: var(--font-body); font-weight: 600; font-synthesis: none; letter-spacing: -.055em; }
+  .emphasis-strong { font-family: inherit; font-weight: inherit; font-synthesis: none; letter-spacing: inherit; }
   .pos-label { position: absolute; top: 0; left: 0; transform: translateY(-15%); z-index: 2; padding: 1px 3px; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); font: 7px/1 monospace; font-style: normal; letter-spacing: .025em; white-space: nowrap; color: var(--paper); opacity: 1; }
   .passage.writing .is-annotated::after { opacity: 0; }
   .passage.writing .selected-word { outline-color: transparent; }
