@@ -30,3 +30,8 @@ export function imageRelevance(description, topic, sentence) {
 export function invertPassage(text, appearance = 1) {
   return (passageHash(text) + appearance - 1) % 7 >= 5;
 }
+
+export function isImportantPassage(cue) {
+  return cue.words.some(word => word.emphasis === 'strong') ||
+    (/\?$/.test(cue.text) && /\b(intelligence|intelligent|designers|technologies|systems|power|alternatives)\b/i.test(cue.text));
+}

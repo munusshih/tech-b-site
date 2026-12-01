@@ -4,7 +4,7 @@ import { motifFor } from '../lib/open-letter-motifs.js';
 import { normalizeTerm } from '../lib/open-letter-phrases.js';
 import { gsap } from 'gsap';
 import { defineWord, translateLine, translationLanguages, modelDiagnostics, connectLocalModel, chooseLocalModels, discoverLocalServers } from '../lib/open-letter-model';
-import { imageBudget, passageTreatment, passageHash, isImageTopic } from '../lib/open-letter-images.js';
+import { imageBudget, passageTreatment, passageHash, isImageTopic, isImportantPassage } from '../lib/open-letter-images.js';
 import { retrieveContext, retrieveImages } from '../lib/open-letter-wikipedia';
 import { selectDefinitionWord, selectDefinitionWords } from '../lib/open-letter-keywords.js';
 type Cue = { text: string; words: { text: string; before: string; kind: string; tag: string; emphasis?: string }[] };
@@ -389,13 +389,11 @@ function makePassage(cue: Cue) {
   if (!reduced.matches) {
     element.classList.add('writing');
     const annotatedWords = element.querySelectorAll('.word.is-annotated');
-    gsap.set(annotatedWords, { '--reveal': '0%' });
     passage.animation = gsap.timeline()
       .fromTo(element.querySelectorAll('.character'), { opacity: 0 }, { opacity: 1, duration: .001, stagger: .025, ease: 'none' })
       .call(() => element.classList.remove('writing'), [], '+=0.45');
     if (annotatedWords.length) {
-      passage.animation.to(annotatedWords, { '--reveal': '100%', duration: .8, stagger: .16, ease: 'power2.inOut' })
-        .fromTo(element.querySelectorAll('.pos-label'), { opacity: 0 }, { opacity: 1, duration: .25, stagger: .16 }, '<');
+      passage.animation.fromTo(element.querySelectorAll('.pos-label'), { opacity: 0 }, { opacity: 1, duration: .25, stagger: .16 });
     }
     addGenerativeShapes(element, passage.animation, cue);
   }
@@ -452,10 +450,10 @@ function openDefinition(word: string, cue: Cue, id: number, append = false) {
               const link = document.createElement('a'); link.href = item.page; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.setAttribute('aria-label', `${item.title}. ${item.credit}`);
               link.append(image); figure.append(link); stage.append(figure);
               const side = (slot + passageHash(cue.text)) % 2;
-              const centerX = innerWidth * (side ? .895 : .095) - figure.offsetWidth / 2;
+              const centerX = innerWidth * (side ? .93 : .07) - figure.offsetWidth / 2;
               const centerY = innerHeight * (slot ? .32 : .58);
-              const radiusX = innerWidth * .025;
-              const radiusY = innerHeight * .13;
+              const radiusX = innerWidth * .085;
+              const radiusY = innerHeight * .18;
               const phase = Math.random() * Math.PI * 2;
               const motion = { angle: phase };
               const drawOrbit = () => gsap.set(figure, {
@@ -577,6 +575,7 @@ function show(index: number) {
   stage.classList.toggle('has-definition', Boolean(selectedWord));
   modelFailures.clear(); debugPanel.hidden = true;
   generation++; active = index;
+  document.documentElement.dataset.inverted = String(isImportantPassage(score[index]));
   const completion = score.length > 1 ? active / (score.length - 1) * 100 : 100;
   progress.setAttribute('aria-valuenow', String(Math.round(completion)));
   const fraction = (active + 1) / score.length;
