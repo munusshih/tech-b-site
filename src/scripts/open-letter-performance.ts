@@ -388,10 +388,15 @@ function makePassage(cue: Cue) {
   const passage: Passage = { element };
   if (!reduced.matches) {
     element.classList.add('writing');
+    const annotatedWords = element.querySelectorAll('.word.is-annotated');
+    gsap.set(annotatedWords, { '--reveal': '0%' });
     passage.animation = gsap.timeline()
       .fromTo(element.querySelectorAll('.character'), { opacity: 0 }, { opacity: 1, duration: .001, stagger: .025, ease: 'none' })
-      .call(() => element.classList.remove('writing'), [], '+=0.45')
-      .fromTo(element.querySelectorAll('.pos-label'), { opacity: 0 }, { opacity: 1, duration: .25, stagger: .12 });
+      .call(() => element.classList.remove('writing'), [], '+=0.45');
+    if (annotatedWords.length) {
+      passage.animation.to(annotatedWords, { '--reveal': '100%', duration: .8, stagger: .16, ease: 'power2.inOut' })
+        .fromTo(element.querySelectorAll('.pos-label'), { opacity: 0 }, { opacity: 1, duration: .25, stagger: .16 }, '<');
+    }
     addGenerativeShapes(element, passage.animation, cue);
   }
   return passage;
