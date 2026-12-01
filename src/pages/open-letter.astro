@@ -17,21 +17,18 @@ const score = createLetterScore(openLetter.text);
     <dialog id="ai-connection" aria-labelledby="ai-connection-title" aria-describedby="ai-connection-intro">
       <form id="ai-connection-form">
         <h1 id="ai-connection-title">Before we begin</h1>
-        <p id="ai-connection-intro">Use local AI for live translations and definitions, or read without it.</p>
-        <label for="ai-model">Local model</label>
+        <p id="ai-connection-intro">This letter is also a live experiment: one local model translates as we read, while another defines words in context. Watch how they interpret—and sometimes misinterpret—the same text.</p>
+        <label for="ai-model">Translation model</label>
         <select id="ai-model" disabled><option>Looking for local models…</option></select>
+        <label for="ai-definition-model">Definition model</label>
+        <select id="ai-definition-model" disabled><option>Looking for local models…</option></select>
+        <p class="connection-note">Suggested: a larger model for translation, a smaller one for definitions. You can use the same model for both.</p>
         <details class="connection-settings">
           <summary>Connection settings</summary>
           <div class="connection-server-heading"><label for="ai-endpoint">Server address</label><button id="ai-search" type="button">Search again</button></div>
           <input id="ai-endpoint" type="url" value="http://127.0.0.1:9931" list="ai-servers" spellcheck="false" required />
           <datalist id="ai-servers"></datalist>
-          <label class="connection-toggle"><input id="ai-separate-models" type="checkbox" /> Separate model for definitions</label>
-          <div id="ai-definition-choice" hidden><label for="ai-definition-model">Definition model</label><select id="ai-definition-model" disabled></select></div>
-          <details class="connection-help">
-            <summary>Connection help</summary>
-            <p class="connection-note">Start a local server in Llama App, then search again. If it’s blocked, allow this website in the server’s connection settings.</p>
-            <p class="connection-note">One model can handle both tasks. Larger multilingual models usually translate better. No OpenAI account, API key, or paid API tokens are used.</p>
-          </details>
+          <p class="connection-note">Start a local server in Llama App, then search again. If blocked, allow this website in the server’s connection settings. Models run on your computer, without paid API tokens.</p>
         </details>
         <p id="ai-connection-status" role="status" aria-live="polite"></p>
         <div class="connection-actions">
@@ -141,14 +138,9 @@ const score = createLetterScore(openLetter.text);
   #ai-endpoint, #ai-connection select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid color-mix(in srgb,var(--ink) 50%,transparent); border-radius: 0; color: var(--ink); background: var(--paper); font: 12px/1.4 monospace; }
   #ai-connection select:disabled { opacity: .55; }
   .connection-settings { margin-top: 18px; }
-  .connection-settings > summary, .connection-help > summary { width: fit-content; cursor: pointer; font: 12px/1.4 var(--font-body); }
-  .connection-help { margin-top: 16px; }
-  .connection-help > summary { font-size: 11px; }
   .connection-server-heading { display: flex; justify-content: space-between; align-items: baseline; }
   #ai-search { border: 0; padding: 4px 0; background: transparent; color: var(--ink); font: 11px/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   #ai-connection .connection-note { font-size: 11px; opacity: .75; }
-  #ai-connection .connection-toggle { display: flex; align-items: center; gap: 8px; font: 12px/1.3 var(--font-body); margin-top: 14px; }
-  .connection-toggle input { margin: 0; accent-color: var(--ink); }
   #ai-connection-status { border-left: 2px solid var(--ink); padding-left: 10px; }
   #ai-connection-status:empty { display: none; }
   .connection-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }

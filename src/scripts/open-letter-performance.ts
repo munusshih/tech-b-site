@@ -19,7 +19,6 @@ async function chooseConnection(): Promise<void> {
   const search = document.querySelector<HTMLButtonElement>('#ai-search')!;
   const models = document.querySelector<HTMLSelectElement>('#ai-model')!;
   const definitions = document.querySelector<HTMLSelectElement>('#ai-definition-model')!;
-  const separate = document.querySelector<HTMLInputElement>('#ai-separate-models')!;
   const status = document.querySelector<HTMLElement>('#ai-connection-status')!;
   connectionDialog.showModal();
   return new Promise(resolve => {
@@ -42,7 +41,7 @@ async function chooseConnection(): Promise<void> {
           option.textContent = model.id.split('/').at(-1)!.replace('-GGUF', '') + (model.status?.value === 'loaded' ? ' — loaded' : ' — available');
           return option;
         }));
-        select.disabled = false; select.value = result.suggested;
+        select.disabled = false; select.value = select === definitions ? result.definition : result.suggested;
       }
       ready = true; connect.textContent = 'Begin with local AI';
       status.textContent = '';
@@ -68,14 +67,13 @@ async function chooseConnection(): Promise<void> {
       finally { searching = false; search.disabled = false; connect.disabled = false; }
     }
     endpoint.addEventListener('input', () => { reset(); status.textContent = ''; });
-    separate.addEventListener('change', () => { document.querySelector<HTMLElement>('#ai-definition-choice')!.hidden = !separate.checked; });
     search.addEventListener('click', () => { reset(); void scan(); });
     skip.addEventListener('click', () => finish(false), { once: true });
     connectionDialog.addEventListener('cancel', event => { event.preventDefault(); finish(false); });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (connect.disabled || finished) return;
-      if (ready) { chooseLocalModels(models.value, separate.checked ? definitions.value : models.value); finish(true); return; }
+      if (ready) { chooseLocalModels(models.value, definitions.value); finish(true); return; }
       connect.disabled = true; status.textContent = 'Connecting…';
       try { await loadModels(endpoint.value); }
       catch (error) {

@@ -17,7 +17,7 @@ export async function connectLocalModel(endpoint: string) {
   translationChoice = ''; definitionChoice = '';
   completed.clear();
   const suggested = await model(true);
-  return { models: await modelCatalog!, suggested };
+  return { models: await modelCatalog!, suggested, definition: await model(false) };
 }
 export function chooseLocalModels(translation: string, definition = translation) {
   translationChoice = translation; definitionChoice = definition;
