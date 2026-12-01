@@ -3,7 +3,7 @@ import type { WikiImage } from '../lib/open-letter-wikipedia';
 import { motifFor } from '../lib/open-letter-motifs.js';
 import { normalizeTerm } from '../lib/open-letter-phrases.js';
 import { gsap } from 'gsap';
-import { defineWord, translateLine, translationLanguages, modelDiagnostics, connectLocalModel } from '../lib/open-letter-model';
+import { defineWord, translateLine, translationLanguages, modelDiagnostics, connectLocalModel, chooseLocalModels, discoverLocalServers } from '../lib/open-letter-model';
 import { imageBudget, passageTreatment, passageHash, isImageTopic } from '../lib/open-letter-images.js';
 import { retrieveContext, retrieveImages } from '../lib/open-letter-wikipedia';
 import { selectDefinitionWord, selectDefinitionWords } from '../lib/open-letter-keywords.js';
@@ -16,29 +16,73 @@ async function chooseConnection(): Promise<void> {
   const endpoint = document.querySelector<HTMLInputElement>('#ai-endpoint')!;
   const connect = document.querySelector<HTMLButtonElement>('#ai-connect')!;
   const skip = document.querySelector<HTMLButtonElement>('#ai-skip')!;
+  const search = document.querySelector<HTMLButtonElement>('#ai-search')!;
+  const models = document.querySelector<HTMLSelectElement>('#ai-model')!;
+  const definitions = document.querySelector<HTMLSelectElement>('#ai-definition-model')!;
+  const separate = document.querySelector<HTMLInputElement>('#ai-separate-models')!;
   const status = document.querySelector<HTMLElement>('#ai-connection-status')!;
   connectionDialog.showModal();
   return new Promise(resolve => {
-    let finished = false;
+    let finished = false, ready = false, searching = false, revision = 0;
     const finish = (enabled: boolean) => {
       finished = true; aiEnabled = enabled;
       connectionDialog.close(); resolve();
     };
+    const reset = () => {
+      revision++; ready = false; models.disabled = true; definitions.disabled = true;
+      connect.textContent = 'Connect local AI';
+    };
+    async function loadModels(address: string) {
+      const current = revision;
+      const result = await connectLocalModel(address);
+      if (finished || current !== revision) return;
+      for (const select of [models, definitions]) {
+        select.replaceChildren(...result.models.map(model => {
+          const option = document.createElement('option'); option.value = model.id;
+          option.textContent = model.id.split('/').at(-1)!.replace('-GGUF', '') + (model.status?.value === 'loaded' ? ' — loaded' : ' — available');
+          return option;
+        }));
+        select.disabled = false; select.value = result.suggested;
+      }
+      ready = true; connect.textContent = 'Begin with local AI';
+      status.textContent = 'Connected. Your local models are ready to choose.';
+    }
+    async function scan() {
+      if (searching || finished) return;
+      searching = true; search.disabled = true; connect.disabled = true;
+      status.textContent = 'Looking for a local AI server…';
+      try {
+        const current = revision;
+        const found = await discoverLocalServers();
+        if (finished || current !== revision) return;
+        document.querySelector('#ai-servers')!.replaceChildren(...found.map(address => {
+          const option = document.createElement('option'); option.value = address; return option;
+        }));
+        if (found.length) {
+          const address = found.includes(endpoint.value) ? endpoint.value : found[0];
+          endpoint.value = address; await loadModels(address);
+        } else {
+          reset(); status.textContent = 'No local server found. Start it in Llama App, search again, or continue without AI.';
+        }
+      } catch (error) { if (!finished) status.textContent = `Could not connect: ${error instanceof Error ? error.message : error}`; }
+      finally { searching = false; search.disabled = false; connect.disabled = false; }
+    }
+    endpoint.addEventListener('input', () => { reset(); status.textContent = ''; });
+    separate.addEventListener('change', () => { document.querySelector<HTMLElement>('#ai-definition-choice')!.hidden = !separate.checked; });
+    search.addEventListener('click', () => { reset(); void scan(); });
     skip.addEventListener('click', () => finish(false), { once: true });
     connectionDialog.addEventListener('cancel', event => { event.preventDefault(); finish(false); });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (connect.disabled || finished) return;
+      if (ready) { chooseLocalModels(models.value, separate.checked ? definitions.value : models.value); finish(true); return; }
       connect.disabled = true; status.textContent = 'Connecting…';
-      try {
-        await connectLocalModel(endpoint.value);
-        if (!finished) finish(true);
-      } catch (error) {
-        if (finished) return;
-        const detail = error instanceof Error ? error.message : String(error);
-        status.textContent = `Could not connect: ${detail}. Check that the server is running and allows ${location.origin}. You can also continue without AI.`;
+      try { await loadModels(endpoint.value); }
+      catch (error) {
+        if (!finished) status.textContent = `Could not connect: ${error instanceof Error ? error.message : error}. Check that the server is running and allows ${location.origin}, or continue without AI.`;
       } finally { connect.disabled = false; }
     });
+    void scan();
   });
 }
 const statsKey = 'open-letter-performance-counts-v1';

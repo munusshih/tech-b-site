@@ -3,6 +3,8 @@ let base = 'http://127.0.0.1:9931';
 const localPreview = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 type LocalModel = { id: string; tags?: string[]; status?: { value: string } };
 let modelCatalog: Promise<LocalModel[]> | undefined;
+let translationChoice = '';
+let definitionChoice = '';
 let lastModel = 'Not selected yet';
 let lastEndpoint = base + '/v1/models';
 export async function connectLocalModel(endpoint: string) {
@@ -12,8 +14,28 @@ export async function connectLocalModel(endpoint: string) {
   }
   base = url.origin;
   modelCatalog = undefined;
+  translationChoice = ''; definitionChoice = '';
   completed.clear();
-  return model(true);
+  const suggested = await model(true);
+  return { models: await modelCatalog!, suggested };
+}
+export function chooseLocalModels(translation: string, definition = translation) {
+  translationChoice = translation; definitionChoice = definition;
+  completed.clear();
+}
+export async function discoverLocalServers() {
+  const endpoints = ['http://127.0.0.1:9931', 'http://127.0.0.1:8080', 'http://127.0.0.1:11434'];
+  const results = await Promise.all(endpoints.map(async endpoint => {
+    try {
+      const response = await (localPreview
+        ? fetch('/api/model', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ base: endpoint, path: '/v1/models' }), signal: AbortSignal.timeout(2000) })
+        : fetch(endpoint + '/v1/models', { signal: AbortSignal.timeout(2000) }));
+      if (!response.ok) return null;
+      const result = await response.json();
+      return Array.isArray(result.data) && result.data.length ? endpoint : null;
+    } catch { return null; }
+  }));
+  return results.filter((endpoint): endpoint is string => Boolean(endpoint));
 }
 export function modelDiagnostics(error: unknown) {
   const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
@@ -53,6 +75,11 @@ async function model(multilingual = false) {
     return data.filter((item: LocalModel) => !item.tags || item.tags.includes('chat'));
   }).catch(error => { modelCatalog = undefined; throw error; });
   const chat = await modelCatalog;
+  const choice = multilingual ? translationChoice : definitionChoice;
+  if (choice) {
+    if (!chat.some(item => item.id === choice)) throw new Error('The selected model is no longer available. Refresh to reconnect.');
+    return choice;
+  }
   // Use the stronger installed model for every translation, not only Hindi.
   const translationModel = multilingual && (chat.find(item => /gpt-oss-20b/i.test(item.id)) ?? chat.find(item => /qwen3-4b/i.test(item.id)));
   const selected = translationModel || (chat.find(item => /qwen3-4b/i.test(item.id)) ?? chat.find(item => /qwen.*1\.5b/i.test(item.id)) ?? chat.find(item => item.status?.value === 'loaded') ?? chat[0]);
