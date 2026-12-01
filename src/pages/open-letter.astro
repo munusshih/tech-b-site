@@ -107,6 +107,11 @@ const score = createLetterScore(openLetter.text);
   #image-archive a { display: block; flex: 0 0 auto; height: 38px; }
   #image-archive img { display: block; width: 48px; height: 38px; object-fit: cover; }
   #image-archive a:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+  .model-debug { position: fixed; right: 1.5vw; bottom: 76px; z-index: 300; max-width: 340px; max-height: 60vh; overflow: auto; padding: 9px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 11px/1.4 var(--font-body); }
+  .model-debug[hidden] { display: none; }
+  .model-debug summary { cursor: pointer; }
+  .model-debug p { margin: 10px 0; }
+  .model-debug pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 10px/1.4 monospace; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
   article { position: fixed; inset: 0; overflow: auto; background: var(--paper); padding: 5vw; font-size: 24px; }
   @media (prefers-reduced-motion: reduce) { :root { transition: none; } }

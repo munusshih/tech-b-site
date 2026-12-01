@@ -3,7 +3,7 @@ import type { WikiImage } from '../lib/open-letter-wikipedia';
 import { motifFor } from '../lib/open-letter-motifs.js';
 import { normalizeTerm } from '../lib/open-letter-phrases.js';
 import { gsap } from 'gsap';
-import { defineWord, translateLine, translationLanguages } from '../lib/open-letter-model';
+import { defineWord, translateLine, translationLanguages, modelDiagnostics } from '../lib/open-letter-model';
 import { imageBudget, passageTreatment, passageHash, isImageTopic } from '../lib/open-letter-images.js';
 import { retrieveContext, retrieveImages } from '../lib/open-letter-wikipedia';
 import { selectDefinitionWord, selectDefinitionWords } from '../lib/open-letter-keywords.js';
@@ -16,6 +16,27 @@ let wordCounts: Record<string, number> = {};
 try { sessionStorage.removeItem(wordStatsKey); sessionStorage.removeItem(statsKey); } catch { /* In-memory counts still work. */ }
 let stats: Record<string, PassageStats> = {};
 function saveStats() { try { sessionStorage.setItem(statsKey, JSON.stringify(stats)); } catch { /* Counts remain available in this session. */ } }
+const modelFailures = new Map<string, string>();
+const debugPanel = document.createElement('details');
+debugPanel.className = 'model-debug'; debugPanel.hidden = true;
+const debugSummary = document.createElement('summary');
+debugSummary.textContent = 'Local model unavailable — details';
+const debugHelp = document.createElement('p');
+debugHelp.textContent = `Keep Llama App running. For this website, allow ${location.origin} in the server's allowed origins (--cors-origins). Also check your browser's local-network permission. Timeouts or incomplete translations can be retried by revisiting the passage.`;
+const debugOutput = document.createElement('pre');
+debugPanel.append(debugSummary, debugHelp, debugOutput); document.body.append(debugPanel);
+function reportModelFailure(task: string, error: unknown) {
+  const diagnostic = modelDiagnostics(error);
+  modelFailures.set(task, diagnostic);
+  debugOutput.textContent = [...modelFailures].map(([task, detail]) => `${task}\n${detail}`).join('\n\n');
+  debugPanel.hidden = false;
+  console.warn(`[Open letter] ${task}\n${diagnostic}`);
+}
+function clearModelFailure(task: string) {
+  modelFailures.delete(task);
+  debugPanel.hidden = modelFailures.size === 0;
+  debugOutput.textContent = [...modelFailures].map(([task, detail]) => `${task}\n${detail}`).join('\n\n');
+}
 type Passage = { element: HTMLDivElement; animation?: gsap.core.Timeline };
 const score: Cue[] = JSON.parse(document.querySelector('#letter-score')!.textContent!);
 const stage = document.querySelector<HTMLElement>('#stage')!;
@@ -393,8 +414,10 @@ function openDefinition(word: string, cue: Cue, id: number) {
           full = reset ? token : full + token; content.textContent = full;
         }, AbortSignal.any([controller.signal, AbortSignal.timeout(120000)]), source?.extract || '');
         state.textContent = '';
-      } catch {
+        clearModelFailure(`Definition: ${term}`);
+      } catch (error) {
         if (id !== generation || controller.signal.aborted) return;
+        reportModelFailure(`Definition: ${term}`, error);
         if (source) { content.textContent = source.extract.match(/[^.!?]+[.!?]/)?.[0] || source.extract.slice(0, 220); state.textContent = 'Wikipedia excerpt'; }
         else { content.textContent = ''; state.textContent = 'Could not generate this definition.'; }
       }
@@ -433,6 +456,7 @@ function writeTranslations(text: string, id: number) {
         stage.dataset.translation = 'streaming';
       }, AbortSignal.any([controller.signal, AbortSignal.timeout(120000)]));
       if (full && id === generation && !controller.signal.aborted) {
+        clearModelFailure(language.name);
         completed++;
         const count = stats[text];
         count.translations++;
@@ -442,7 +466,7 @@ function writeTranslations(text: string, id: number) {
         saveStats();
       }
     } catch (error) {
-      if (id === generation && !controller.signal.aborted) { element.textContent = ''; label.textContent = `${language.name} unavailable`; label.classList.remove('generating'); }
+      if (id === generation && !controller.signal.aborted) { element.textContent = ''; label.textContent = `${language.name} unavailable`; label.classList.remove('generating'); reportModelFailure(language.name, error); }
     }
   })).then(() => {
     if (id === generation) stage.dataset.translation = completed === outputs.length ? 'complete' : completed ? 'partial' : 'unavailable';
@@ -455,6 +479,7 @@ function show(index: number) {
   stage.querySelectorAll('.context-image').forEach(image => { gsap.killTweensOf(image); image.remove(); });
   selectedWord = selectDefinitionWord(score[index]);
   stage.classList.toggle('has-definition', Boolean(selectedWord));
+  modelFailures.clear(); debugPanel.hidden = true;
   generation++; active = index;
   const completion = score.length > 1 ? active / (score.length - 1) * 100 : 100;
   progress.setAttribute('aria-valuenow', String(Math.round(completion)));

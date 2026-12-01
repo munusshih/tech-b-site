@@ -3,6 +3,18 @@ const base = 'http://127.0.0.1:9931';
 const localPreview = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 type LocalModel = { id: string; tags?: string[]; status?: { value: string } };
 let modelCatalog: Promise<LocalModel[]> | undefined;
+let lastModel = 'Not selected yet';
+let lastEndpoint = base + '/v1/models';
+export function modelDiagnostics(error: unknown) {
+  const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  return [
+    `Page: ${location.origin}`,
+    `Connection: ${localPreview ? 'Local Astro proxy' : 'Direct browser connection'}`,
+    `Endpoint: ${lastEndpoint}`,
+    `Model: ${lastModel}`,
+    `Error: ${message}`,
+  ].join('\n');
+}
 const completed = new Map<string, string>();
 let running = 0;
 const pending: (() => void)[] = [];
@@ -19,13 +31,14 @@ async function acquire(signal: AbortSignal) {
 function releaseSlot() { running--; pending.shift()?.(); }
 
 async function request(path: string, body?: unknown, signal?: AbortSignal) {
+  lastEndpoint = base + path;
   return localPreview
     ? fetch('/api/model', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ base, path, body }), signal })
     : fetch(base + path, { ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}), signal });
 }
 async function model(multilingual = false) {
   if (!modelCatalog) modelCatalog = request('/v1/models', undefined, AbortSignal.timeout(4000)).then(async response => {
-    if (!response.ok) throw new Error('Llama App is unavailable');
+    if (!response.ok) throw new Error(`Llama model catalog HTTP ${response.status}`);
     const { data } = await response.json();
     return data.filter((item: LocalModel) => !item.tags || item.tags.includes('chat'));
   }).catch(error => { modelCatalog = undefined; throw error; });
@@ -54,6 +67,7 @@ async function streamCompletion(messages: { role: string; content: string }[], o
       try {
         if (attempt) onToken('', true);
         const id = await model(Boolean(targetLanguage));
+        lastModel = id;
         const response = await request('/v1/chat/completions', {
           model: id, stream: true, reasoning_effort: 'low', temperature: .1, max_tokens: maxTokens * (attempt + 1), thinking_budget_tokens: 0, chat_template_kwargs: { enable_thinking: false }, messages,
         }, signal);
