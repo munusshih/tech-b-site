@@ -84,6 +84,8 @@ const score = createLetterScore(openLetter.text);
   .keyword-motifs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
   .keyword-motifs * { vector-effect: non-scaling-stroke; }
   .word { position: relative; display: inline-block; white-space: nowrap; padding: 0 .015em; margin: 0 .025em; outline: none; }
+  .word.is-annotated { background: var(--ink); color: var(--paper); }
+  .passage.writing .word.is-annotated { background: transparent; color: var(--ink); }
   .word.is-annotated::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--ink); pointer-events: none; }
   .emphasis-italic { font-style: italic; }
   .emphasis-strong { font-family: var(--font-body); font-weight: 600; font-synthesis: none; letter-spacing: -.055em; }
