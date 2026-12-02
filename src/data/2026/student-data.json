@@ -4484,5 +4484,285 @@
         "local": "/student-files/2026/mingfu-yang-week-13--chain-of-thoughts-5.mp4"
       }
     ]
+  },
+  {
+    "timestamp": "12/1/2026 12:11:25",
+    "studentEmail": "blix21@pratt.edu",
+    "studentId": "binjia-li",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "The Time Post Office is a 3D browser game about one question: if you could send one sentence to yourself ten years ago, what would you say? Players enter a Japanese-inspired island post office, look at an old photo, and write down something the camera missed. At the sorting desk, they search their memory for a phrase worth keeping and use it to compose a postcard. They can try an AI-assisted revision or keep their own wording. When the sentence feels right, they seal it with a plum blossom and save the card.",
+    "credit": "ChatGPT",
+    "uploadedFiles": "/student-files/2026/binjia-li-week-13--chain-of-thoughts-1.png, /student-files/2026/binjia-li-week-13--chain-of-thoughts-2.png, /student-files/2026/binjia-li-week-13--chain-of-thoughts-3.png, /student-files/2026/binjia-li-week-13--chain-of-thoughts-4.png, /student-files/2026/binjia-li-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "https://time-post-office-week-13-binjia.hyhyman33.chatgpt.site",
+    "linkToWorks": [
+      "https://time-post-office-week-13-binjia.hyhyman33.chatgpt.site"
+    ],
+    "linkToWorkRaw": "https://time-post-office-week-13-binjia.hyhyman33.chatgpt.site",
+    "certification": "Yes",
+    "weeklyResponse": "I learned that choosing a few words can change what a memory is about. In the train-ticket story, keeping “the little bird” makes me notice the drawing. Keeping “the train doors” makes me feel the hurry to leave. Both details come from the same sentence. That made me wonder: when AI helps rewrite a personal message, which words do I want to keep exactly as I wrote them?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1pUyBhsEQAhbyi-OPxzQ4Q6Zdo8o2F6Ls",
+        "fileId": "1pUyBhsEQAhbyi-OPxzQ4Q6Zdo8o2F6Ls",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1pUyBhsEQAhbyi-OPxzQ4Q6Zdo8o2F6Ls&sz=w800",
+        "embed": "https://drive.google.com/file/d/1pUyBhsEQAhbyi-OPxzQ4Q6Zdo8o2F6Ls/preview",
+        "local": "/student-files/2026/binjia-li-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1uUOnc8-jtMeZj3zSJjVAJR86mL8QyTf6",
+        "fileId": "1uUOnc8-jtMeZj3zSJjVAJR86mL8QyTf6",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1uUOnc8-jtMeZj3zSJjVAJR86mL8QyTf6&sz=w800",
+        "embed": "https://drive.google.com/file/d/1uUOnc8-jtMeZj3zSJjVAJR86mL8QyTf6/preview",
+        "local": "/student-files/2026/binjia-li-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=13gxp91DN7w-pA1Vwf62He_xeVY2cKzu0",
+        "fileId": "13gxp91DN7w-pA1Vwf62He_xeVY2cKzu0",
+        "thumbnail": "https://drive.google.com/thumbnail?id=13gxp91DN7w-pA1Vwf62He_xeVY2cKzu0&sz=w800",
+        "embed": "https://drive.google.com/file/d/13gxp91DN7w-pA1Vwf62He_xeVY2cKzu0/preview",
+        "local": "/student-files/2026/binjia-li-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1w2RrQqaRd9IJi5bQCJUIzuhJ7IqA5nyy",
+        "fileId": "1w2RrQqaRd9IJi5bQCJUIzuhJ7IqA5nyy",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1w2RrQqaRd9IJi5bQCJUIzuhJ7IqA5nyy&sz=w800",
+        "embed": "https://drive.google.com/file/d/1w2RrQqaRd9IJi5bQCJUIzuhJ7IqA5nyy/preview",
+        "local": "/student-files/2026/binjia-li-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1SmxRItBr2pUujvkZAH4xU6O7v1aMSWtF",
+        "fileId": "1SmxRItBr2pUujvkZAH4xU6O7v1aMSWtF",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1SmxRItBr2pUujvkZAH4xU6O7v1aMSWtF&sz=w800",
+        "embed": "https://drive.google.com/file/d/1SmxRItBr2pUujvkZAH4xU6O7v1aMSWtF/preview",
+        "local": "/student-files/2026/binjia-li-week-13--chain-of-thoughts-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/1/2026 12:17:18",
+    "studentEmail": "blix21@pratt.edu",
+    "studentId": "binjia-li",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "Memory Archipelago is a 3D browser game about writing to yourself ten years ago. Players bring one memory to three island stations, where they connect words, try different tones, and fold a letter around a phrase they want to keep. Each station earns a stamp and saves a sentence, so players can decide which version sounds most like them.",
+    "credit": "ChatGPT",
+    "uploadedFiles": "/student-files/2026/binjia-li-week-12--attention-is-all-you-need-1.png, /student-files/2026/binjia-li-week-12--attention-is-all-you-need-2.png, /student-files/2026/binjia-li-week-12--attention-is-all-you-need-3.png, /student-files/2026/binjia-li-week-12--attention-is-all-you-need-4.png, /student-files/2026/binjia-li-week-12--attention-is-all-you-need-5.png",
+    "linkToWork": "https://one-sentence-postal-binjia.hyhyman33.chatgpt.site",
+    "linkToWorks": [
+      "https://one-sentence-postal-binjia.hyhyman33.chatgpt.site"
+    ],
+    "linkToWorkRaw": "https://one-sentence-postal-binjia.hyhyman33.chatgpt.site",
+    "certification": "Yes",
+    "weeklyResponse": "I learned that changing the tone of a sentence can change what I want my younger self to hear. A question invites a reply, while a promise tells them what I still carry with me. I’m curious which words people keep when they can only send one sentence.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1VTva55eUocoUnkidNaDid1OvEiQTTyPf",
+        "fileId": "1VTva55eUocoUnkidNaDid1OvEiQTTyPf",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1VTva55eUocoUnkidNaDid1OvEiQTTyPf&sz=w800",
+        "embed": "https://drive.google.com/file/d/1VTva55eUocoUnkidNaDid1OvEiQTTyPf/preview",
+        "local": "/student-files/2026/binjia-li-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1tED0LFiglWfo8uW979-bjhGwrM7cLMBt",
+        "fileId": "1tED0LFiglWfo8uW979-bjhGwrM7cLMBt",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1tED0LFiglWfo8uW979-bjhGwrM7cLMBt&sz=w800",
+        "embed": "https://drive.google.com/file/d/1tED0LFiglWfo8uW979-bjhGwrM7cLMBt/preview",
+        "local": "/student-files/2026/binjia-li-week-12--attention-is-all-you-need-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1CBU9Wo8_kKr0JHs_n_J6jRv1qvJqvS0-",
+        "fileId": "1CBU9Wo8_kKr0JHs_n_J6jRv1qvJqvS0-",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1CBU9Wo8_kKr0JHs_n_J6jRv1qvJqvS0-&sz=w800",
+        "embed": "https://drive.google.com/file/d/1CBU9Wo8_kKr0JHs_n_J6jRv1qvJqvS0-/preview",
+        "local": "/student-files/2026/binjia-li-week-12--attention-is-all-you-need-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1YvkxgQxEdVOJvtNZaob_IzV34HLRg_0-",
+        "fileId": "1YvkxgQxEdVOJvtNZaob_IzV34HLRg_0-",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1YvkxgQxEdVOJvtNZaob_IzV34HLRg_0-&sz=w800",
+        "embed": "https://drive.google.com/file/d/1YvkxgQxEdVOJvtNZaob_IzV34HLRg_0-/preview",
+        "local": "/student-files/2026/binjia-li-week-12--attention-is-all-you-need-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1DROKR2qlKsfsf2c5c0u1VLfQQDK5zgMf",
+        "fileId": "1DROKR2qlKsfsf2c5c0u1VLfQQDK5zgMf",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1DROKR2qlKsfsf2c5c0u1VLfQQDK5zgMf&sz=w800",
+        "embed": "https://drive.google.com/file/d/1DROKR2qlKsfsf2c5c0u1VLfQQDK5zgMf/preview",
+        "local": "/student-files/2026/binjia-li-week-12--attention-is-all-you-need-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/1/2026 16:37:36",
+    "studentEmail": "rdavi176@pratt.edu",
+    "studentId": "rebecca-davidson",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "I created a database of letters people have written me over the years. I used a model to transcribe the letters and then another to extract insights about me. I turned it into a website that generates a bio and chatbot from the words written about me.",
+    "credit": "Claude, LFM Omni 3, Qwen 3-VL",
+    "uploadedFiles": "/student-files/2026/rebecca-davidson-week-12--attention-is-all-you-need-1.png, /student-files/2026/rebecca-davidson-week-12--attention-is-all-you-need-2.png",
+    "linkToWork": "https://drive.google.com/file/d/1hZHmv9FXGHPG7dOR1P3LdisdJi28TXFl/view?usp=drive_link",
+    "linkToWorks": [
+      "https://drive.google.com/file/d/1hZHmv9FXGHPG7dOR1P3LdisdJi28TXFl/view?usp=drive_link"
+    ],
+    "linkToWorkRaw": "https://drive.google.com/file/d/1hZHmv9FXGHPG7dOR1P3LdisdJi28TXFl/view?usp=drive_link",
+    "certification": "Yes",
+    "weeklyResponse": "Different models are good at different things so you can use multiple to cover different functions.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1q_vLWNnmetJL3zfIYg0lxlZ7Cm8KbcDG",
+        "fileId": "1q_vLWNnmetJL3zfIYg0lxlZ7Cm8KbcDG",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1q_vLWNnmetJL3zfIYg0lxlZ7Cm8KbcDG&sz=w800",
+        "embed": "https://drive.google.com/file/d/1q_vLWNnmetJL3zfIYg0lxlZ7Cm8KbcDG/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1wKq33VAgaWuc1Nkgzg5eeCCrso6I0BRo",
+        "fileId": "1wKq33VAgaWuc1Nkgzg5eeCCrso6I0BRo",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1wKq33VAgaWuc1Nkgzg5eeCCrso6I0BRo&sz=w800",
+        "embed": "https://drive.google.com/file/d/1wKq33VAgaWuc1Nkgzg5eeCCrso6I0BRo/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-12--attention-is-all-you-need-2.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/1/2026 14:28:21",
+    "studentEmail": "lzhang76@pratt.edu",
+    "studentId": "li-zhang",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "The Angle-Devil is a conversation with the little angel and devil on your shoulders. Both voices come from the same local Qwen model. The angel takes your concerns seriously, while the devil pokes fun at your excuses. If you ask whether to go to class and then say you’re tired, both remember what you’re deciding. Sometimes they argue with each other. Occasionally, they agree.",
+    "credit": "ChatGpt 6.2",
+    "uploadedFiles": "/student-files/2026/li-zhang-week-13--chain-of-thoughts-1.png, /student-files/2026/li-zhang-week-13--chain-of-thoughts-2.png, /student-files/2026/li-zhang-week-13--chain-of-thoughts-3.png, /student-files/2026/li-zhang-week-13--chain-of-thoughts-4.png, /student-files/2026/li-zhang-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "How can I make each voice recognizable without making its replies predictable?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1tqqbgbU2sdplfBGJ6zzqr95d5kkEumk1",
+        "fileId": "1tqqbgbU2sdplfBGJ6zzqr95d5kkEumk1",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1tqqbgbU2sdplfBGJ6zzqr95d5kkEumk1&sz=w800",
+        "embed": "https://drive.google.com/file/d/1tqqbgbU2sdplfBGJ6zzqr95d5kkEumk1/preview",
+        "local": "/student-files/2026/li-zhang-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1WwMQW7i9bcwZ-UUl8RuI5BTuNR5tPlPh",
+        "fileId": "1WwMQW7i9bcwZ-UUl8RuI5BTuNR5tPlPh",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1WwMQW7i9bcwZ-UUl8RuI5BTuNR5tPlPh&sz=w800",
+        "embed": "https://drive.google.com/file/d/1WwMQW7i9bcwZ-UUl8RuI5BTuNR5tPlPh/preview",
+        "local": "/student-files/2026/li-zhang-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=19ARMvSBeok19lz0AazqGczFBZUGzRH4O",
+        "fileId": "19ARMvSBeok19lz0AazqGczFBZUGzRH4O",
+        "thumbnail": "https://drive.google.com/thumbnail?id=19ARMvSBeok19lz0AazqGczFBZUGzRH4O&sz=w800",
+        "embed": "https://drive.google.com/file/d/19ARMvSBeok19lz0AazqGczFBZUGzRH4O/preview",
+        "local": "/student-files/2026/li-zhang-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1GMjogoc_SjHyWNnRPJeU8Vr7UrKrm8Zm",
+        "fileId": "1GMjogoc_SjHyWNnRPJeU8Vr7UrKrm8Zm",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1GMjogoc_SjHyWNnRPJeU8Vr7UrKrm8Zm&sz=w800",
+        "embed": "https://drive.google.com/file/d/1GMjogoc_SjHyWNnRPJeU8Vr7UrKrm8Zm/preview",
+        "local": "/student-files/2026/li-zhang-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=10TAnBuHhKQ2PJJJ3t4E1pY2_CVAhsDnn",
+        "fileId": "10TAnBuHhKQ2PJJJ3t4E1pY2_CVAhsDnn",
+        "thumbnail": "https://drive.google.com/thumbnail?id=10TAnBuHhKQ2PJJJ3t4E1pY2_CVAhsDnn&sz=w800",
+        "embed": "https://drive.google.com/file/d/10TAnBuHhKQ2PJJJ3t4E1pY2_CVAhsDnn/preview",
+        "local": "/student-files/2026/li-zhang-week-13--chain-of-thoughts-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/1/2026 16:28:53",
+    "studentEmail": "zwang75@pratt.edu",
+    "studentId": "wendy-wang",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "\"A Flower That Remembers You\" is an interactive digital garden where each shared memory helps a flower grow and change. The site reflects the emotional tone of your messages in the flower’s appearance and in gentle, conversational replies, turning everyday thoughts into a personal garden that grows with you.",
+    "credit": "Claude, Codex",
+    "uploadedFiles": "/student-files/2026/wendy-wang-week-13--chain-of-thoughts-1.png, /student-files/2026/wendy-wang-week-13--chain-of-thoughts-2.png, /student-files/2026/wendy-wang-week-13--chain-of-thoughts-3.png, /student-files/2026/wendy-wang-week-13--chain-of-thoughts-4.png, /student-files/2026/wendy-wang-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "This week, I learned how small design choices can change the feeling of a digital experience. In A Flower That Remembers You, the flower’s growth and replies make sharing a memory feel like a conversation rather than filling out a form. I’m still curious about how the flower could respond in ways that feel more personal while staying thoughtful and true to what someone shared.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1F6q6wndEuO-m6ufN_CZIP1oa67nx4s3C",
+        "fileId": "1F6q6wndEuO-m6ufN_CZIP1oa67nx4s3C",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1F6q6wndEuO-m6ufN_CZIP1oa67nx4s3C&sz=w800",
+        "embed": "https://drive.google.com/file/d/1F6q6wndEuO-m6ufN_CZIP1oa67nx4s3C/preview",
+        "local": "/student-files/2026/wendy-wang-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1HoDwfw9R6OcELiW9zhCW2pRr_HWhCwEV",
+        "fileId": "1HoDwfw9R6OcELiW9zhCW2pRr_HWhCwEV",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1HoDwfw9R6OcELiW9zhCW2pRr_HWhCwEV&sz=w800",
+        "embed": "https://drive.google.com/file/d/1HoDwfw9R6OcELiW9zhCW2pRr_HWhCwEV/preview",
+        "local": "/student-files/2026/wendy-wang-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1ChC9znVmtkydJXCP1oX2x_t6p4KNGx9_",
+        "fileId": "1ChC9znVmtkydJXCP1oX2x_t6p4KNGx9_",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1ChC9znVmtkydJXCP1oX2x_t6p4KNGx9_&sz=w800",
+        "embed": "https://drive.google.com/file/d/1ChC9znVmtkydJXCP1oX2x_t6p4KNGx9_/preview",
+        "local": "/student-files/2026/wendy-wang-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1y3qaOU3j6d1aPH2tuZUaYYJiomnu4O6n",
+        "fileId": "1y3qaOU3j6d1aPH2tuZUaYYJiomnu4O6n",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1y3qaOU3j6d1aPH2tuZUaYYJiomnu4O6n&sz=w800",
+        "embed": "https://drive.google.com/file/d/1y3qaOU3j6d1aPH2tuZUaYYJiomnu4O6n/preview",
+        "local": "/student-files/2026/wendy-wang-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1a37eFf5VJHES2c2wsHMEDrIAkogkqwAI",
+        "fileId": "1a37eFf5VJHES2c2wsHMEDrIAkogkqwAI",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1a37eFf5VJHES2c2wsHMEDrIAkogkqwAI&sz=w800",
+        "embed": "https://drive.google.com/file/d/1a37eFf5VJHES2c2wsHMEDrIAkogkqwAI/preview",
+        "local": "/student-files/2026/wendy-wang-week-13--chain-of-thoughts-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/1/2026 16:44:04",
+    "studentEmail": "rdavi176@pratt.edu",
+    "studentId": "rebecca-davidson",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "I refined the prototypes into one website and used different models for each step. I worked on making the interface more fun and inviting, but also functional. I added in the actual letters and photos from the memory box.",
+    "credit": "Claude, Qwen 3-VL, LFM3-Omni",
+    "uploadedFiles": "/student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-1.png, /student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-2.png, /student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-3.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "Using a model to synthesize the info would be very useful and make the insights more meaningful!!",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1o-eDVVpnDfBIjJFFz29PLxp8XktEM70D",
+        "fileId": "1o-eDVVpnDfBIjJFFz29PLxp8XktEM70D",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1o-eDVVpnDfBIjJFFz29PLxp8XktEM70D&sz=w800",
+        "embed": "https://drive.google.com/file/d/1o-eDVVpnDfBIjJFFz29PLxp8XktEM70D/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1vu0tm_WFwakL_xJlq39MfKdaSho9ASrK",
+        "fileId": "1vu0tm_WFwakL_xJlq39MfKdaSho9ASrK",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1vu0tm_WFwakL_xJlq39MfKdaSho9ASrK&sz=w800",
+        "embed": "https://drive.google.com/file/d/1vu0tm_WFwakL_xJlq39MfKdaSho9ASrK/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1BiD90qm-J1vfzOrzE5ubIR4JbCEgE5-_",
+        "fileId": "1BiD90qm-J1vfzOrzE5ubIR4JbCEgE5-_",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1BiD90qm-J1vfzOrzE5ubIR4JbCEgE5-_&sz=w800",
+        "embed": "https://drive.google.com/file/d/1BiD90qm-J1vfzOrzE5ubIR4JbCEgE5-_/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-3.png"
+      }
+    ]
   }
 ]
