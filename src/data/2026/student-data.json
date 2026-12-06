@@ -4764,5 +4764,49 @@
         "local": "/student-files/2026/rebecca-davidson-week-13--chain-of-thoughts-3.png"
       }
     ]
+  },
+  {
+    "timestamp": "12/5/2026 22:38:32",
+    "studentEmail": "xwang112@pratt.edu",
+    "studentId": "xiran-wang",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "My project is inspired by slow living practices, working as the opposite of tight schedules, productivity, and pressure to continuously work with AI. Instead of improving daily productivity and optimising workflows, my speculative AI and LLM concepts work as gentle prompts for slowing down, encouraging people to pay attention to their inner thoughts and surroundings, reconnect wit themselves and nature. ",
+    "credit": "Claude & Copilot for coding",
+    "uploadedFiles": "/student-files/2026/xiran-wang-week-13--chain-of-thoughts-1.png, /student-files/2026/xiran-wang-week-13--chain-of-thoughts-2.png, /student-files/2026/xiran-wang-week-13--chain-of-thoughts-3.png, /student-files/2026/xiran-wang-week-13--chain-of-thoughts-4.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "My main question is how to make a local programme display pop-up notifications so users are aware of how long they've been working or studying. ",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1qvqQO2NYzTIVc-jCzMDdg1lE2CkpdmnR",
+        "fileId": "1qvqQO2NYzTIVc-jCzMDdg1lE2CkpdmnR",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1qvqQO2NYzTIVc-jCzMDdg1lE2CkpdmnR&sz=w800",
+        "embed": "https://drive.google.com/file/d/1qvqQO2NYzTIVc-jCzMDdg1lE2CkpdmnR/preview",
+        "local": "/student-files/2026/xiran-wang-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=15AIW8LOQNvQGSKlNf1oUm5EvNwBOyD7C",
+        "fileId": "15AIW8LOQNvQGSKlNf1oUm5EvNwBOyD7C",
+        "thumbnail": "https://drive.google.com/thumbnail?id=15AIW8LOQNvQGSKlNf1oUm5EvNwBOyD7C&sz=w800",
+        "embed": "https://drive.google.com/file/d/15AIW8LOQNvQGSKlNf1oUm5EvNwBOyD7C/preview",
+        "local": "/student-files/2026/xiran-wang-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1AVb51LWRtcwvcWTRa01Jd4v-Sg6dlQ8b",
+        "fileId": "1AVb51LWRtcwvcWTRa01Jd4v-Sg6dlQ8b",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1AVb51LWRtcwvcWTRa01Jd4v-Sg6dlQ8b&sz=w800",
+        "embed": "https://drive.google.com/file/d/1AVb51LWRtcwvcWTRa01Jd4v-Sg6dlQ8b/preview",
+        "local": "/student-files/2026/xiran-wang-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1OcF3dEPrKZ7wZ2JSuErsVoU5FfRhs-qp",
+        "fileId": "1OcF3dEPrKZ7wZ2JSuErsVoU5FfRhs-qp",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1OcF3dEPrKZ7wZ2JSuErsVoU5FfRhs-qp&sz=w800",
+        "embed": "https://drive.google.com/file/d/1OcF3dEPrKZ7wZ2JSuErsVoU5FfRhs-qp/preview",
+        "local": "/student-files/2026/xiran-wang-week-13--chain-of-thoughts-4.png"
+      }
+    ]
   }
 ]
