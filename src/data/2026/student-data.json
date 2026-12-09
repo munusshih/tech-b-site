@@ -4808,5 +4808,449 @@
         "local": "/student-files/2026/xiran-wang-week-13--chain-of-thoughts-4.png"
       }
     ]
+  },
+  {
+    "timestamp": "12/8/2026 22:30:57",
+    "studentEmail": "sjain75@pratt.edu",
+    "studentId": "samridhi-jain",
+    "assignmentTitle": "Week 7: Teachable Machine",
+    "projectDescription": "I've built a custom-trained model that differentiates between \"Before Eating\", \"During Eating\" and \"After Eating\". I wanted to highlight a common but silly grouping that can bring unique interpretations from each picture. Most notably, I found out that it struggled with drinks/items that looked eaten but were not yet (my friend with a drink in a cut watermelon). ",
+    "credit": "Teachable Machine",
+    "uploadedFiles": "/student-files/2026/samridhi-jain-week-7--teachable-machine-1.png, /student-files/2026/samridhi-jain-week-7--teachable-machine-2.png",
+    "linkToWork": "https://teachablemachine.withgoogle.com/models/O_1joN1bo/",
+    "linkToWorks": [
+      "https://teachablemachine.withgoogle.com/models/O_1joN1bo/"
+    ],
+    "linkToWorkRaw": "https://teachablemachine.withgoogle.com/models/O_1joN1bo/",
+    "certification": "Yes",
+    "weeklyResponse": "For me, when I look at food, I think about it with specific categories. What kind of food, when I eat it, what kind of flavors it has. Can a machine categorize it as a way I haven't considered?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1V1zPgYyZPDYi4MvwZnOq7fZUIMrQAbII",
+        "fileId": "1V1zPgYyZPDYi4MvwZnOq7fZUIMrQAbII",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1V1zPgYyZPDYi4MvwZnOq7fZUIMrQAbII&sz=w800",
+        "embed": "https://drive.google.com/file/d/1V1zPgYyZPDYi4MvwZnOq7fZUIMrQAbII/preview",
+        "local": "/student-files/2026/samridhi-jain-week-7--teachable-machine-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1eYiK4ewmUDxiLOnVlbK7qkMsJ-3bGolK",
+        "fileId": "1eYiK4ewmUDxiLOnVlbK7qkMsJ-3bGolK",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1eYiK4ewmUDxiLOnVlbK7qkMsJ-3bGolK&sz=w800",
+        "embed": "https://drive.google.com/file/d/1eYiK4ewmUDxiLOnVlbK7qkMsJ-3bGolK/preview",
+        "local": "/student-files/2026/samridhi-jain-week-7--teachable-machine-2.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/8/2026 22:35:35",
+    "studentEmail": "yliu124@pratt.edu",
+    "studentId": "zoe-liu",
+    "assignmentTitle": "Week 11: Generative Authorship",
+    "projectDescription": "Inspired by the German word “Gift,” which shares the same spelling as the English word “gift” but means “poison,” I created a series of scenarios exploring what happens when humans become overly dependent on AI and emotionally invested in it. AI gradually transforms from a source of companionship into their own personal poison.",
+    "credit": "chatgpt",
+    "uploadedFiles": "/student-files/2026/zoe-liu-week-11--generative-authorship-1.jpg",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "Some people are already experiencing emotional pain because they have become too emotionally invested in AI, which eventually forgets things from their shared past. I wonder what this will look like in the future.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1HjX8A5mEu6UrFbknR2FS3TArhbIe41mJ",
+        "fileId": "1HjX8A5mEu6UrFbknR2FS3TArhbIe41mJ",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1HjX8A5mEu6UrFbknR2FS3TArhbIe41mJ&sz=w800",
+        "embed": "https://drive.google.com/file/d/1HjX8A5mEu6UrFbknR2FS3TArhbIe41mJ/preview",
+        "local": "/student-files/2026/zoe-liu-week-11--generative-authorship-1.jpg"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/8/2026 22:47:35",
+    "studentEmail": "sjain75@pratt.edu",
+    "studentId": "samridhi-jain",
+    "assignmentTitle": "Week 8: Unsupervised",
+    "projectDescription": "Leveraging Google's Embedding Projector and some Python code. I was able to explore how machines see pictures of food differently than I do. In the previous assignment I saw food as items \"before\", \"during\" and \"after\" eating. By leveraging Unsupervised Training and visualizing it with Google's Embedding Projector, I was able to find new relationships to the pictures in my dataset I never even considered before. For example, there was some similarity between during and after photos due to a human being in the picture. When a human was not in the picture, they found them more \"before\". This could be because people like to take photos of the food before they eat, and usually just have the food in the picture. ",
+    "credit": "Teachable Machine, Claude, Google's Embedding Projector (https://projector.tensorflow.org/)",
+    "uploadedFiles": "/student-files/2026/samridhi-jain-week-8--unsupervised-1.png, /student-files/2026/samridhi-jain-week-8--unsupervised-2.png, /student-files/2026/samridhi-jain-week-8--unsupervised-3.png, /student-files/2026/samridhi-jain-week-8--unsupervised-4.png, /student-files/2026/samridhi-jain-week-8--unsupervised-5.png",
+    "linkToWork": "https://teachablemachine.withgoogle.com/models/O_1joN1bo/",
+    "linkToWorks": [
+      "https://teachablemachine.withgoogle.com/models/O_1joN1bo/"
+    ],
+    "linkToWorkRaw": "https://teachablemachine.withgoogle.com/models/O_1joN1bo/",
+    "certification": "Yes",
+    "weeklyResponse": "As humans, when we take pictures, do we take pictures of things in a consistent way? When we take pictures of food before we eat it, we usually take a picture of just the food with no people in the picture. Are there similar patterns hidden to us that we also do?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1zvlBjQqREvqjbmAMfbfiKNca_64FwMkc",
+        "fileId": "1zvlBjQqREvqjbmAMfbfiKNca_64FwMkc",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1zvlBjQqREvqjbmAMfbfiKNca_64FwMkc&sz=w800",
+        "embed": "https://drive.google.com/file/d/1zvlBjQqREvqjbmAMfbfiKNca_64FwMkc/preview",
+        "local": "/student-files/2026/samridhi-jain-week-8--unsupervised-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=17l9-1YA6sP2Wa4oCHIBQo2fXmRoplf07",
+        "fileId": "17l9-1YA6sP2Wa4oCHIBQo2fXmRoplf07",
+        "thumbnail": "https://drive.google.com/thumbnail?id=17l9-1YA6sP2Wa4oCHIBQo2fXmRoplf07&sz=w800",
+        "embed": "https://drive.google.com/file/d/17l9-1YA6sP2Wa4oCHIBQo2fXmRoplf07/preview",
+        "local": "/student-files/2026/samridhi-jain-week-8--unsupervised-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1A1t2Rr1Gl_iL52XCENHuqAEKODmrERjk",
+        "fileId": "1A1t2Rr1Gl_iL52XCENHuqAEKODmrERjk",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1A1t2Rr1Gl_iL52XCENHuqAEKODmrERjk&sz=w800",
+        "embed": "https://drive.google.com/file/d/1A1t2Rr1Gl_iL52XCENHuqAEKODmrERjk/preview",
+        "local": "/student-files/2026/samridhi-jain-week-8--unsupervised-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1miDxQkC8s3NvhPJ2cDsU7pvp1ko-p5WH",
+        "fileId": "1miDxQkC8s3NvhPJ2cDsU7pvp1ko-p5WH",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1miDxQkC8s3NvhPJ2cDsU7pvp1ko-p5WH&sz=w800",
+        "embed": "https://drive.google.com/file/d/1miDxQkC8s3NvhPJ2cDsU7pvp1ko-p5WH/preview",
+        "local": "/student-files/2026/samridhi-jain-week-8--unsupervised-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1-w8_Pir_l7NymAD2TT5PO-fDrlP0LRrA",
+        "fileId": "1-w8_Pir_l7NymAD2TT5PO-fDrlP0LRrA",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1-w8_Pir_l7NymAD2TT5PO-fDrlP0LRrA&sz=w800",
+        "embed": "https://drive.google.com/file/d/1-w8_Pir_l7NymAD2TT5PO-fDrlP0LRrA/preview",
+        "local": "/student-files/2026/samridhi-jain-week-8--unsupervised-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/8/2026 22:57:31",
+    "studentEmail": "yliu124@pratt.edu",
+    "studentId": "zoe-liu",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "Impossible Ideal writes out the contradictions inside what we ask a partner to be, Washed Out shows a real person's details disappearing into clichés as you tune them toward the ideal, and Read Me turns the sliders back on you, letting a machine measure your desire and sometimes misread it. Together they trace the gap between the partner we imagine and the person actually in front of us.",
+    "credit": "claude",
+    "uploadedFiles": "/student-files/2026/zoe-liu-week-12--attention-is-all-you-need-1.png, /student-files/2026/zoe-liu-week-12--attention-is-all-you-need-2.png, /student-files/2026/zoe-liu-week-12--attention-is-all-you-need-3.png",
+    "linkToWork": "https://psynone.github.io/wash/",
+    "linkToWorks": [
+      "https://psynone.github.io/wash/",
+      "https://psynone.github.io/read-me/",
+      "https://psynone.github.io/impossible-ideal/"
+    ],
+    "linkToWorkRaw": "https://psynone.github.io/wash/        https://psynone.github.io/read-me/                           https://psynone.github.io/impossible-ideal/",
+    "certification": "Yes",
+    "weeklyResponse": "When data can be easily modified or generated, the other person becomes nothing more than a toy for us.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1a7eJBpaRcqABCdQNNbWm1sCXuq2KATnI",
+        "fileId": "1a7eJBpaRcqABCdQNNbWm1sCXuq2KATnI",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1a7eJBpaRcqABCdQNNbWm1sCXuq2KATnI&sz=w800",
+        "embed": "https://drive.google.com/file/d/1a7eJBpaRcqABCdQNNbWm1sCXuq2KATnI/preview",
+        "local": "/student-files/2026/zoe-liu-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1kdMSgl-UNusdtMlJ2zZ4_4JQ4c8hdEud",
+        "fileId": "1kdMSgl-UNusdtMlJ2zZ4_4JQ4c8hdEud",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1kdMSgl-UNusdtMlJ2zZ4_4JQ4c8hdEud&sz=w800",
+        "embed": "https://drive.google.com/file/d/1kdMSgl-UNusdtMlJ2zZ4_4JQ4c8hdEud/preview",
+        "local": "/student-files/2026/zoe-liu-week-12--attention-is-all-you-need-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1tGuP7ODA2heU9NscNw-zZPX7smpkUemA",
+        "fileId": "1tGuP7ODA2heU9NscNw-zZPX7smpkUemA",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1tGuP7ODA2heU9NscNw-zZPX7smpkUemA&sz=w800",
+        "embed": "https://drive.google.com/file/d/1tGuP7ODA2heU9NscNw-zZPX7smpkUemA/preview",
+        "local": "/student-files/2026/zoe-liu-week-12--attention-is-all-you-need-3.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/8/2026 23:12:47",
+    "studentEmail": "yliu124@pratt.edu",
+    "studentId": "zoe-liu",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "Totally Real AI is a website with three tabs, Clod, ChadGPT and Gemi-nah, each dressed like a chatbot we already know and trust, each answering in the same calm, helpful voice. At first only half of every answer is wrong, and the wrong half sounds exactly as sure as the right half, telling you to stir No. 52 concrete into your pasta, or that geologists recommend one small rock to supervise the noodles. Every new question raises the share of nonsense, until around the sixth question nothing true is left, and the voice hasn't changed at all.\n\nEach tab lies in its own way, borrowed from internet jokes about the real products: one apologizes to the clouds, one flatters you while citing journals that don't exist, one glues the sky in place and then calls itself a disgrace.",
+    "credit": "claude",
+    "uploadedFiles": "/student-files/2026/zoe-liu-week-13--chain-of-thoughts-1.png, /student-files/2026/zoe-liu-week-13--chain-of-thoughts-2.png, /student-files/2026/zoe-liu-week-13--chain-of-thoughts-3.png, /student-files/2026/zoe-liu-week-13--chain-of-thoughts-4.png, /student-files/2026/zoe-liu-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "https://psynone.github.io/nonsense/",
+    "linkToWorks": [
+      "https://psynone.github.io/nonsense/"
+    ],
+    "linkToWorkRaw": "https://psynone.github.io/nonsense/",
+    "certification": "Yes",
+    "weeklyResponse": "We are all being misled by AI to some extent, because we only ask it to double-check its answers or search for verification when we notice that something seems wrong.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=19MT8VkQuqmQUFp7lv9MMtHLe0A21m2x7",
+        "fileId": "19MT8VkQuqmQUFp7lv9MMtHLe0A21m2x7",
+        "thumbnail": "https://drive.google.com/thumbnail?id=19MT8VkQuqmQUFp7lv9MMtHLe0A21m2x7&sz=w800",
+        "embed": "https://drive.google.com/file/d/19MT8VkQuqmQUFp7lv9MMtHLe0A21m2x7/preview",
+        "local": "/student-files/2026/zoe-liu-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1XCLQTvDSBv7a_kFl3xXXaGqZmQNOjozX",
+        "fileId": "1XCLQTvDSBv7a_kFl3xXXaGqZmQNOjozX",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1XCLQTvDSBv7a_kFl3xXXaGqZmQNOjozX&sz=w800",
+        "embed": "https://drive.google.com/file/d/1XCLQTvDSBv7a_kFl3xXXaGqZmQNOjozX/preview",
+        "local": "/student-files/2026/zoe-liu-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1f78T5jJeSJNON9YzugAAkxk64UaQfXQY",
+        "fileId": "1f78T5jJeSJNON9YzugAAkxk64UaQfXQY",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1f78T5jJeSJNON9YzugAAkxk64UaQfXQY&sz=w800",
+        "embed": "https://drive.google.com/file/d/1f78T5jJeSJNON9YzugAAkxk64UaQfXQY/preview",
+        "local": "/student-files/2026/zoe-liu-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=14wDhGlWG6wKs_lDrVUgyGxr3lKBFZAEV",
+        "fileId": "14wDhGlWG6wKs_lDrVUgyGxr3lKBFZAEV",
+        "thumbnail": "https://drive.google.com/thumbnail?id=14wDhGlWG6wKs_lDrVUgyGxr3lKBFZAEV&sz=w800",
+        "embed": "https://drive.google.com/file/d/14wDhGlWG6wKs_lDrVUgyGxr3lKBFZAEV/preview",
+        "local": "/student-files/2026/zoe-liu-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1ZwxlLLW_Sl8RMpWbWiSvVp6G2rRtsqZg",
+        "fileId": "1ZwxlLLW_Sl8RMpWbWiSvVp6G2rRtsqZg",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1ZwxlLLW_Sl8RMpWbWiSvVp6G2rRtsqZg&sz=w800",
+        "embed": "https://drive.google.com/file/d/1ZwxlLLW_Sl8RMpWbWiSvVp6G2rRtsqZg/preview",
+        "local": "/student-files/2026/zoe-liu-week-13--chain-of-thoughts-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/9/2026 0:04:52",
+    "studentEmail": "mbalde@pratt.edu",
+    "studentId": "lulah-balde",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "The barista in this café has never had a day, never tasted ginger and never missed home. So when it tells someone \"you seem homesick because you wrote 'nothing here tastes like home,'\" it doesn't actually understand them. It's just giving their own words back. To me, that's where the meaning comes from. The words on the receipt that matter are the ones the person wrote, and the machine only decides which ones to repeat.\n\nI wanted people to see how it works, so nothing is hidden. The margin notes, the training page and the \"because you wrote\" line on the receipt all show that the barista is just counting which words come after which. Knowing that, it doesn't feel like the machine cares about you. It feels more like it's reflecting you back to yourself. Adding memory changed the project the most for me. Now the barista remembers your last visit and brings it up next to what you wrote today. The shelf and the colors people pick also change how it reads the next person. Its idea of \"homesick\" isn't only mine anymore. It comes from everyone who has ordered.\n\nThe question, the entries I trained it on, the drinks, the rules for what counts, and my mom's recipe, are what the machine could never figure out on its own. The person brings what they write, the colors they choose, and whether the note on their receipt actually feels true to them. The machine makes the drink, but the person decides if it means anything.",
+    "credit": "claude",
+    "uploadedFiles": "/student-files/2026/lulah-balde-week-13--chain-of-thoughts-1.png",
+    "linkToWork": "https://peoplesgarments.github.io/GINJANCAFE/",
+    "linkToWorks": [
+      "https://peoplesgarments.github.io/GINJANCAFE/"
+    ],
+    "linkToWorkRaw": "https://peoplesgarments.github.io/GINJANCAFE/",
+    "certification": "Yes",
+    "weeklyResponse": "Ways to update the design that feels more intuitive to the entire barista customer process yet still playful",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1laQbknrfVdCeo_IDamayG-oVClQUMbQk",
+        "fileId": "1laQbknrfVdCeo_IDamayG-oVClQUMbQk",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1laQbknrfVdCeo_IDamayG-oVClQUMbQk&sz=w800",
+        "embed": "https://drive.google.com/file/d/1laQbknrfVdCeo_IDamayG-oVClQUMbQk/preview",
+        "local": "/student-files/2026/lulah-balde-week-13--chain-of-thoughts-1.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/9/2026 0:10:06",
+    "studentEmail": "mbalde@pratt.edu",
+    "studentId": "lulah-balde",
+    "assignmentTitle": "Week 14: Moving Forward",
+    "projectDescription": "GINJAN CAFE: THE BARISTA THAT READS YOUR JOURNAL\n\nGINJAN Café is a speculative online café for Ginjan, the ginger drink brand I designed in my packaging class. It's based on the ginger drink I grew up making with my Guinean mother. There's no menu at the counter. You write the barista a journal entry answering \"what's on your mind today?\" and a machine reads it and makes the drink it thinks you need. Your entry gets bottled and put on a shelf with everyone else's.\n\nIt's a commodity. It started under the To Sell prompt as a store that tries to compute what a customer wants from their words, the way recommendation systems do. It's for anyone who wants a drink that responds to their day, especially people who are far from home.\n\nHow it's experienced:\n- You write at least 30 words on the journal page while the barista shows what it's hearing in real time.\n- The barista highlights the words that gave your feelings away, explains each one in the margin, and answers you using your own phrases. If it isn't sure, it asks which feeling is closer.\n- You pick colors for your entry from mild to strong. Your words choose the drink and your colors add a twist.\n- You can change anything in your bottle, with two free extras.\n- A receipt prints with your words, what it read you as, the drink, and a note from the barista.\n- Your bottle goes on the shelf. Next time you come in, the barista remembers what you wrote last time and compares it to today.",
+    "credit": "CLAUDE",
+    "uploadedFiles": "/student-files/2026/lulah-balde-week-14--moving-forward-1.png, /student-files/2026/lulah-balde-week-14--moving-forward-2.png, /student-files/2026/lulah-balde-week-14--moving-forward-3.png, /student-files/2026/lulah-balde-week-14--moving-forward-4.png",
+    "linkToWork": "https://github.com/peoplesgarments/GINJANCAFE",
+    "linkToWorks": [
+      "https://github.com/peoplesgarments/GINJANCAFE"
+    ],
+    "linkToWorkRaw": "https://github.com/peoplesgarments/GINJANCAFE",
+    "certification": "Yes",
+    "weeklyResponse": "Adding memory taught me that remembering someone changes how a machine's words land. My question is whether a barista that remembers you feels more caring, or just more like it's watching you.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1vmjhgkJscBr2u6MHgTZr83goHS7AoPuS",
+        "fileId": "1vmjhgkJscBr2u6MHgTZr83goHS7AoPuS",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1vmjhgkJscBr2u6MHgTZr83goHS7AoPuS&sz=w800",
+        "embed": "https://drive.google.com/file/d/1vmjhgkJscBr2u6MHgTZr83goHS7AoPuS/preview",
+        "local": "/student-files/2026/lulah-balde-week-14--moving-forward-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=14NJ3_dSJ-1T9GsJYhZsknkT46ZIIpFbx",
+        "fileId": "14NJ3_dSJ-1T9GsJYhZsknkT46ZIIpFbx",
+        "thumbnail": "https://drive.google.com/thumbnail?id=14NJ3_dSJ-1T9GsJYhZsknkT46ZIIpFbx&sz=w800",
+        "embed": "https://drive.google.com/file/d/14NJ3_dSJ-1T9GsJYhZsknkT46ZIIpFbx/preview",
+        "local": "/student-files/2026/lulah-balde-week-14--moving-forward-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1jOh32oMepZpQgKrbVqG4F4DJJ_jvxeqW",
+        "fileId": "1jOh32oMepZpQgKrbVqG4F4DJJ_jvxeqW",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1jOh32oMepZpQgKrbVqG4F4DJJ_jvxeqW&sz=w800",
+        "embed": "https://drive.google.com/file/d/1jOh32oMepZpQgKrbVqG4F4DJJ_jvxeqW/preview",
+        "local": "/student-files/2026/lulah-balde-week-14--moving-forward-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1bEBUWLXnND42kG1-QiW6Yn2uHrSiFh3u",
+        "fileId": "1bEBUWLXnND42kG1-QiW6Yn2uHrSiFh3u",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1bEBUWLXnND42kG1-QiW6Yn2uHrSiFh3u&sz=w800",
+        "embed": "https://drive.google.com/file/d/1bEBUWLXnND42kG1-QiW6Yn2uHrSiFh3u/preview",
+        "local": "/student-files/2026/lulah-balde-week-14--moving-forward-4.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/9/2026 1:10:50",
+    "studentEmail": "sjain75@pratt.edu",
+    "studentId": "samridhi-jain",
+    "assignmentTitle": "Week 9: Latent Space",
+    "projectDescription": "A machine can recognize an empty plate. It cannot understand what it means to be \"full\" as a person. To a human, \"after eating\" means a full belly. To the model I trained, it means flat, empty space on a plate. Cover the food with black cardboard and the machine decides the meal is over. Each time it is fooled, the camera adds a frame to a mosaic that slowly becomes a full belly. By hiding the food, you trigger the machine’s understanding of \"after,\" generating a live mosaic that attempts to build a human body out of empty machine logic.",
+    "credit": "Google Teachable Machine, Claude, p5.js, ml5.js.",
+    "uploadedFiles": "/student-files/2026/samridhi-jain-week-9--latent-space-1.png, /student-files/2026/samridhi-jain-week-9--latent-space-2.png, /student-files/2026/samridhi-jain-week-9--latent-space-3.mp4",
+    "linkToWork": "https://teachablemachine.withgoogle.com/models/O_1joN1bo/",
+    "linkToWorks": [
+      "https://teachablemachine.withgoogle.com/models/O_1joN1bo/"
+    ],
+    "linkToWorkRaw": "https://teachablemachine.withgoogle.com/models/O_1joN1bo/",
+    "certification": "Yes",
+    "weeklyResponse": "Its so incredible and fun to see how machines look at the world so differently than I do. I want to explore more about the differences in how AI and computers think vs humans.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1TcWSWF7KDPIrdq_ABNajf6t3mezdGwvq",
+        "fileId": "1TcWSWF7KDPIrdq_ABNajf6t3mezdGwvq",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1TcWSWF7KDPIrdq_ABNajf6t3mezdGwvq&sz=w800",
+        "embed": "https://drive.google.com/file/d/1TcWSWF7KDPIrdq_ABNajf6t3mezdGwvq/preview",
+        "local": "/student-files/2026/samridhi-jain-week-9--latent-space-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=15edyYQC5YKUO3-DTIHS3LQWUN41BqiH8",
+        "fileId": "15edyYQC5YKUO3-DTIHS3LQWUN41BqiH8",
+        "thumbnail": "https://drive.google.com/thumbnail?id=15edyYQC5YKUO3-DTIHS3LQWUN41BqiH8&sz=w800",
+        "embed": "https://drive.google.com/file/d/15edyYQC5YKUO3-DTIHS3LQWUN41BqiH8/preview",
+        "local": "/student-files/2026/samridhi-jain-week-9--latent-space-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1xwfGSk4wJuJXb-E3T_Pz6_rZR9fv8bL5",
+        "fileId": "1xwfGSk4wJuJXb-E3T_Pz6_rZR9fv8bL5",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1xwfGSk4wJuJXb-E3T_Pz6_rZR9fv8bL5&sz=w800",
+        "embed": "https://drive.google.com/file/d/1xwfGSk4wJuJXb-E3T_Pz6_rZR9fv8bL5/preview",
+        "local": "/student-files/2026/samridhi-jain-week-9--latent-space-3.mp4"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/9/2026 1:52:02",
+    "studentEmail": "sjain75@pratt.edu",
+    "studentId": "samridhi-jain",
+    "assignmentTitle": "Week 11: Generative Authorship",
+    "projectDescription": "I thought heavily on how AI and the push for efficiency as a whole impact our lives, and what the world might look like without that drive, to create an Alternative Now. I thought about the value of boredom, the meaningfulness of effort and handmade products, and the idea of shared effort.",
+    "credit": "n/a",
+    "uploadedFiles": "/student-files/2026/samridhi-jain-week-11--generative-authorship-1.jpg",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "I found the exercise fascinating as I found it incredibly difficult to identify a world with AI without pushing for hyper-optimization. Is it even possible to have both be real?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1sQlAIY3xMf0qGrSvNTuKJp1uuQlz1R-K",
+        "fileId": "1sQlAIY3xMf0qGrSvNTuKJp1uuQlz1R-K",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1sQlAIY3xMf0qGrSvNTuKJp1uuQlz1R-K&sz=w800",
+        "embed": "https://drive.google.com/file/d/1sQlAIY3xMf0qGrSvNTuKJp1uuQlz1R-K/preview",
+        "local": "/student-files/2026/samridhi-jain-week-11--generative-authorship-1.jpg"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/9/2026 2:15:19",
+    "studentEmail": "sjain75@pratt.edu",
+    "studentId": "samridhi-jain",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "This assignment was 3 different prototypes I tested with the 3 methods we learned this week, Markov chains, generative grammar with RiTa, and local AI models. I used my idea for letters to give to another person as a good test for each model and found interesting ways to use each. I wanted to highlight how each system worked and how they can represent a world that is maybe slower than what we have today. ",
+    "credit": "Claude, ollama",
+    "uploadedFiles": "/student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-1.png, /student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-2.png, /student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-3.png, /student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-4.png, /student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-5.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "This still isn't the best thing I could make from this. What could possibly allow me to truly slow down using AI?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=11ljjqY_liIxMMFikvmfleoFzrs3iXkI6",
+        "fileId": "11ljjqY_liIxMMFikvmfleoFzrs3iXkI6",
+        "thumbnail": "https://drive.google.com/thumbnail?id=11ljjqY_liIxMMFikvmfleoFzrs3iXkI6&sz=w800",
+        "embed": "https://drive.google.com/file/d/11ljjqY_liIxMMFikvmfleoFzrs3iXkI6/preview",
+        "local": "/student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1SX0k6i2VNbo0ixOVksUI-D9Sx9odDR5D",
+        "fileId": "1SX0k6i2VNbo0ixOVksUI-D9Sx9odDR5D",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1SX0k6i2VNbo0ixOVksUI-D9Sx9odDR5D&sz=w800",
+        "embed": "https://drive.google.com/file/d/1SX0k6i2VNbo0ixOVksUI-D9Sx9odDR5D/preview",
+        "local": "/student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1JipQFsZPuRpOlPvjCNYI6NoO28O70Q81",
+        "fileId": "1JipQFsZPuRpOlPvjCNYI6NoO28O70Q81",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1JipQFsZPuRpOlPvjCNYI6NoO28O70Q81&sz=w800",
+        "embed": "https://drive.google.com/file/d/1JipQFsZPuRpOlPvjCNYI6NoO28O70Q81/preview",
+        "local": "/student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1gHxPT5nE69yvOM8wclGW_z4qXv0rvifU",
+        "fileId": "1gHxPT5nE69yvOM8wclGW_z4qXv0rvifU",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1gHxPT5nE69yvOM8wclGW_z4qXv0rvifU&sz=w800",
+        "embed": "https://drive.google.com/file/d/1gHxPT5nE69yvOM8wclGW_z4qXv0rvifU/preview",
+        "local": "/student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1UqXEMawHC6B79Og0Of71MGEC5Xrlq5xZ",
+        "fileId": "1UqXEMawHC6B79Og0Of71MGEC5Xrlq5xZ",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1UqXEMawHC6B79Og0Of71MGEC5Xrlq5xZ&sz=w800",
+        "embed": "https://drive.google.com/file/d/1UqXEMawHC6B79Og0Of71MGEC5Xrlq5xZ/preview",
+        "local": "/student-files/2026/samridhi-jain-week-12--attention-is-all-you-need-5.png"
+      }
+    ]
+  },
+  {
+    "timestamp": "12/9/2026 2:44:35",
+    "studentEmail": "sjain75@pratt.edu",
+    "studentId": "samridhi-jain",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "The Weave uses AI in the opposite direction from how it's usually sold. It isn't faster, smoother or more efficient. It uses a local AI to protect our correspondence and sends back any letter that sounds machine-written. AI protects the effort, attention and slowness that a love letter depends on. It never writes for us. It only hands our own words back, rearranged, as a place to begin. Letter by letter, we weave the correspondence together, and the thread stays ours.",
+    "credit": "Claude, lm studio for local AI with Gemma 4 12B.",
+    "uploadedFiles": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-1.png, /student-files/2026/samridhi-jain-week-13--chain-of-thoughts-2.png, /student-files/2026/samridhi-jain-week-13--chain-of-thoughts-3.png, /student-files/2026/samridhi-jain-week-13--chain-of-thoughts-4.png, /student-files/2026/samridhi-jain-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "What more can local AI do? Is there something more we can do to make AI more useful for humans rather than for companies?",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1vbNlHSrjXdEP2GWBE5LCVZpCnYsvzRGm",
+        "fileId": "1vbNlHSrjXdEP2GWBE5LCVZpCnYsvzRGm",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1vbNlHSrjXdEP2GWBE5LCVZpCnYsvzRGm&sz=w800",
+        "embed": "https://drive.google.com/file/d/1vbNlHSrjXdEP2GWBE5LCVZpCnYsvzRGm/preview",
+        "local": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1xzmqDwalhRFwZS8rn-ArcXdbH4ixbsgZ",
+        "fileId": "1xzmqDwalhRFwZS8rn-ArcXdbH4ixbsgZ",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1xzmqDwalhRFwZS8rn-ArcXdbH4ixbsgZ&sz=w800",
+        "embed": "https://drive.google.com/file/d/1xzmqDwalhRFwZS8rn-ArcXdbH4ixbsgZ/preview",
+        "local": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1cXbfFx6hZF8junG2HYskuQqBJ5zViHAq",
+        "fileId": "1cXbfFx6hZF8junG2HYskuQqBJ5zViHAq",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1cXbfFx6hZF8junG2HYskuQqBJ5zViHAq&sz=w800",
+        "embed": "https://drive.google.com/file/d/1cXbfFx6hZF8junG2HYskuQqBJ5zViHAq/preview",
+        "local": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1qADZYGCg4XUNarUarMcgPJQbfF0DvSxo",
+        "fileId": "1qADZYGCg4XUNarUarMcgPJQbfF0DvSxo",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1qADZYGCg4XUNarUarMcgPJQbfF0DvSxo&sz=w800",
+        "embed": "https://drive.google.com/file/d/1qADZYGCg4XUNarUarMcgPJQbfF0DvSxo/preview",
+        "local": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1Het1mQeiEXwFnhX95GDhDFi535Fdm0Lh",
+        "fileId": "1Het1mQeiEXwFnhX95GDhDFi535Fdm0Lh",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1Het1mQeiEXwFnhX95GDhDFi535Fdm0Lh&sz=w800",
+        "embed": "https://drive.google.com/file/d/1Het1mQeiEXwFnhX95GDhDFi535Fdm0Lh/preview",
+        "local": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-5.png"
+      }
+    ]
   }
 ]
