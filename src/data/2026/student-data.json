@@ -5252,5 +5252,56 @@
         "local": "/student-files/2026/samridhi-jain-week-13--chain-of-thoughts-5.png"
       }
     ]
+  },
+  {
+    "timestamp": "12/10/2026 11:38:13",
+    "studentEmail": "schoei@pratt.edu",
+    "studentId": "seulgi-choei",
+    "assignmentTitle": "Week 13: Chain of Thoughts",
+    "projectDescription": "What if each person received only the machine's reading of an image? Could we make something together without sharing the same understanding?\n\nThe relay begins with a photograph from my archive of small deviations in the city: things that are tilted, dented, cracked, erased, written over, pasted over, or crossing their boundaries. A vision-language model running on my laptop reads the photograph and writes a drawing instruction of no more than fifteen words. It also assigns one of these seven verbs. The first participant follows the instruction on their phone without ever seeing the photograph. The model then reads that drawing and writes the next instruction, and the relay continues.\n\nWe usually give AI instructions and receive its output. Here the roles are reversed: the machine instructs, and people carry it out. In the drawing program, the seven verbs became drawing tools, and each participant has to use their assigned verb at least once. Between turns, participants can see how the machine read their own drawing, but never anyone else's.\n\nI played the relay with my family in Korea, across time zones and through Korean translation, which added another layer of misreading. Since everyone would take part on their phone, I paid close attention to the mobile interface. I let participants see where the relay was at each stage and rewrote the guiding text to be clearer and more intuitive. My parents aren't used to drawing on a phone, so I based the design on early Macintosh software and old paint programs, to make the screen feel familiar instead of new.\n\nThe original photograph and the final drawing share almost nothing, yet each step followed from the one before. Even when the instructions made no sense, we kept looking for meaning in them. The misunderstanding didn't end the conversation. It became the thing we made together.",
+    "credit": "My family, Qwen2.5-VL-3B, gpt-oss-20b, Claude",
+    "uploadedFiles": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-1.png, /student-files/2026/seulgi-choei-week-13--chain-of-thoughts-2.png, /student-files/2026/seulgi-choei-week-13--chain-of-thoughts-3.png, /student-files/2026/seulgi-choei-week-13--chain-of-thoughts-4.png, /student-files/2026/seulgi-choei-week-13--chain-of-thoughts-5.png",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "I learned that different AI tools can give very different results. I also learned how important it is to see the project from the participant’s point of view. I knew how the whole relay worked, but my family only saw one instruction at a time. That helped me understand how clear each step needed to be, especially on a phone.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1duZRAqN7h2cc-7k7JK8yyFY-0aPkt6IV",
+        "fileId": "1duZRAqN7h2cc-7k7JK8yyFY-0aPkt6IV",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1duZRAqN7h2cc-7k7JK8yyFY-0aPkt6IV&sz=w800",
+        "embed": "https://drive.google.com/file/d/1duZRAqN7h2cc-7k7JK8yyFY-0aPkt6IV/preview",
+        "local": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1UUs6Uu12fHhYWAO4I8Eof06M83-3O3ph",
+        "fileId": "1UUs6Uu12fHhYWAO4I8Eof06M83-3O3ph",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1UUs6Uu12fHhYWAO4I8Eof06M83-3O3ph&sz=w800",
+        "embed": "https://drive.google.com/file/d/1UUs6Uu12fHhYWAO4I8Eof06M83-3O3ph/preview",
+        "local": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-2.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1pO-rIgcxmlcczzQ69kQYtuWmusmq4XuY",
+        "fileId": "1pO-rIgcxmlcczzQ69kQYtuWmusmq4XuY",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1pO-rIgcxmlcczzQ69kQYtuWmusmq4XuY&sz=w800",
+        "embed": "https://drive.google.com/file/d/1pO-rIgcxmlcczzQ69kQYtuWmusmq4XuY/preview",
+        "local": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-3.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1gE5N6DD66BqWO8rkIt7LMKhDzgy1Hihg",
+        "fileId": "1gE5N6DD66BqWO8rkIt7LMKhDzgy1Hihg",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1gE5N6DD66BqWO8rkIt7LMKhDzgy1Hihg&sz=w800",
+        "embed": "https://drive.google.com/file/d/1gE5N6DD66BqWO8rkIt7LMKhDzgy1Hihg/preview",
+        "local": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-4.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1s4SYWYkPl8RWmoQ3j5g-fOskXd8deTha",
+        "fileId": "1s4SYWYkPl8RWmoQ3j5g-fOskXd8deTha",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1s4SYWYkPl8RWmoQ3j5g-fOskXd8deTha&sz=w800",
+        "embed": "https://drive.google.com/file/d/1s4SYWYkPl8RWmoQ3j5g-fOskXd8deTha/preview",
+        "local": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-5.png"
+      }
+    ]
   }
 ]
