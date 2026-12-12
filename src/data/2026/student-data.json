@@ -5303,5 +5303,35 @@
         "local": "/student-files/2026/seulgi-choei-week-13--chain-of-thoughts-5.png"
       }
     ]
+  },
+  {
+    "timestamp": "12/11/2026 12:04:22",
+    "studentEmail": "rdavi176@pratt.edu",
+    "studentId": "rebecca-davidson",
+    "assignmentTitle": "Week 7: Teachable Machine",
+    "projectDescription": "This week I was focusing on categorization and thinking about what is 'objective'. I trained the Teachable Machine on different groupings to see which ones it was able to 'learn', but I found each method of classification had strengths and weaknesses.",
+    "credit": "Claude, Teachable Machine",
+    "uploadedFiles": "/student-files/2026/rebecca-davidson-week-7--teachable-machine-1.png, /student-files/2026/rebecca-davidson-week-7--teachable-machine-2.jpg",
+    "linkToWork": "",
+    "linkToWorkRaw": "",
+    "certification": "Yes",
+    "weeklyResponse": "Classification methods are imperfect when the things they are meant to classify are themselves imperfect.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=16VmpQ_j9EoAQ_vPHvMVSSQUKRgTqScgD",
+        "fileId": "16VmpQ_j9EoAQ_vPHvMVSSQUKRgTqScgD",
+        "thumbnail": "https://drive.google.com/thumbnail?id=16VmpQ_j9EoAQ_vPHvMVSSQUKRgTqScgD&sz=w800",
+        "embed": "https://drive.google.com/file/d/16VmpQ_j9EoAQ_vPHvMVSSQUKRgTqScgD/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-7--teachable-machine-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=18GvFiPTzaS3O9dYEx7H9Umu9HZ7EtfV7",
+        "fileId": "18GvFiPTzaS3O9dYEx7H9Umu9HZ7EtfV7",
+        "thumbnail": "https://drive.google.com/thumbnail?id=18GvFiPTzaS3O9dYEx7H9Umu9HZ7EtfV7&sz=w800",
+        "embed": "https://drive.google.com/file/d/18GvFiPTzaS3O9dYEx7H9Umu9HZ7EtfV7/preview",
+        "local": "/student-files/2026/rebecca-davidson-week-7--teachable-machine-2.jpg"
+      }
+    ]
   }
 ]
