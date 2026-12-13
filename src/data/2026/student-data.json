@@ -5333,5 +5333,38 @@
         "local": "/student-files/2026/rebecca-davidson-week-7--teachable-machine-2.jpg"
       }
     ]
+  },
+  {
+    "timestamp": "12/12/2026 23:05:42",
+    "studentEmail": "ychen816@pratt.edu",
+    "studentId": "andrea-cheng",
+    "assignmentTitle": "Week 12: Attention Is All You Need",
+    "projectDescription": "Prototype 1: CLICK to remember again! (Markov chain)\n\nThis prototype tests how a memory changes each time it is recalled. The visitor writes a short New York memory. A word-level Markov chain then \"remembers it again\" on every click, rebuilding it from the visitor's own words mixed with a small collection of postcard and travel-caption language I wrote to stand in for \"everyone's New York.\"\n\nA slider sets how much of that shared language enters the memory, from 0% to 100%, and the visitor can switch between one-word and two-word chains. Words the visitor wrote print in black; words borrowed from everyone's New York print in blue italic. Each new version stacks on top of the last, so the visitor can watch their personal details slowly give way to clichés like \"a cozy cafe in the West Village.\"\n\nWhat it can do: it recombines the visitor's words into sentences that feel almost like theirs, which is close to how recalling changes a memory.\n\nWhere it falls short: one memory is too short for a Markov chain. At 0% it mostly copies the original back. With one-word chains it breaks grammar (\"Milly was a sunny summer afternoon\") and loops (\"the smell of the smell of...\"). It cannot tell a place from a person or a smell, so it changes things at random.\n\nWhat it means for the project: the idea of personal words being replaced by shared ones became the button make it relatable. But I need control, one visible change per click and of the same kind, so I moved to generative grammar with RiTa and a local language model.\n\nThe page includes the full code, rules, source text and sample outputs.",
+    "credit": "Claude",
+    "uploadedFiles": "/student-files/2026/andrea-cheng-week-12--attention-is-all-you-need-1.png, /student-files/2026/andrea-cheng-week-12--attention-is-all-you-need-2.png",
+    "linkToWork": "https://ychen816-ops.github.io/click-to-remember/prototypes/prototype-1-markov.html",
+    "linkToWorks": [
+      "https://ychen816-ops.github.io/click-to-remember/prototypes/prototype-1-markov.html"
+    ],
+    "linkToWorkRaw": "https://ychen816-ops.github.io/click-to-remember/prototypes/prototype-1-markov.html",
+    "certification": "Yes",
+    "weeklyResponse": "This week I learned that each tool changes the experience.\n\nMarkov chains are surprising, but they don't understand meaning, so with a short text they copy it or break it.\nRiTa grammar gives me control and always stays grammatical, but it can feel repetitive.\nA local AI model sounds the most natural, but it doesn't always follow instructions, so I have to check its answers.\n\nMy biggest lesson: I should combine them, with rules where I need control and the model where I need something that sounds human.",
+    "teacherFeedback": "",
+    "processedFiles": [
+      {
+        "original": "https://drive.google.com/open?id=1o0fe8EiIFefjbCmGssExj12n8OLgowoX",
+        "fileId": "1o0fe8EiIFefjbCmGssExj12n8OLgowoX",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1o0fe8EiIFefjbCmGssExj12n8OLgowoX&sz=w800",
+        "embed": "https://drive.google.com/file/d/1o0fe8EiIFefjbCmGssExj12n8OLgowoX/preview",
+        "local": "/student-files/2026/andrea-cheng-week-12--attention-is-all-you-need-1.png"
+      },
+      {
+        "original": "https://drive.google.com/open?id=1m28RDMTUvCP9XaJt7aOyqN7Nm_oLyvvB",
+        "fileId": "1m28RDMTUvCP9XaJt7aOyqN7Nm_oLyvvB",
+        "thumbnail": "https://drive.google.com/thumbnail?id=1m28RDMTUvCP9XaJt7aOyqN7Nm_oLyvvB&sz=w800",
+        "embed": "https://drive.google.com/file/d/1m28RDMTUvCP9XaJt7aOyqN7Nm_oLyvvB/preview",
+        "local": "/student-files/2026/andrea-cheng-week-12--attention-is-all-you-need-2.png"
+      }
+    ]
   }
 ]
