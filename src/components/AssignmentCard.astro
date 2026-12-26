@@ -110,7 +110,7 @@ function getWeekLabel(title) {
     links.length ? (
       <div class="links-list mb-4">
         {links.map((url, index) => {
-          const link = projectLink(url);
+          const link = projectLink(url, entry);
           return link.href ? (
             <a href={link.href} target="_blank" rel="noopener noreferrer"
               class="!underline underline-offset-2 mr-3 inline-block">

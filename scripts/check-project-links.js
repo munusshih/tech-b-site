@@ -1,5 +1,6 @@
 // Access restrictions and temporary outages are advisory. They must never erase work.
 import { readFileSync } from "node:fs";
+import { projectLink } from "../src/lib/project-links.ts";
 const load = (filename) => JSON.parse(readFileSync(filename, "utf8"));
 const targets = new Map();
 const config = load("src/course-config.json");
@@ -7,7 +8,10 @@ for (const row of load(`src/data/${config.activeYear}/student-data.json`)) {
   for (const url of row.linkToWorks?.length
     ? row.linkToWorks
     : [row.linkToWork]) {
-    if (url) targets.set(url, row.studentId + " / " + row.assignmentTitle);
+    if (!url) continue;
+    // Check the published destination, keeping unresolved submissions in the report.
+    const href = projectLink(url, row).href ?? url;
+    targets.set(href, row.studentId + " / " + row.assignmentTitle);
   }
 }
 
@@ -23,7 +27,7 @@ async function check() {
       if (
         url.protocol !== "https:" ||
         url.port ||
-        !/(^|\.)(github\.io|vercel\.app|netlify\.app|chatgpt\.site|oneapp\.dev|editor\.p5js\.org|drive\.google\.com|docs\.google\.com|figma\.com|miro\.com|app\.milanote\.com)$/.test(
+        !/(^|\.)(github\.io|vercel\.app|netlify\.app|chatgpt\.site|oneapp\.dev|editor\.p5js\.org|drive\.google\.com|docs\.google\.com|figma\.com|miro\.com|app\.milanote\.com|henrich\.fas\.harvard\.edu)$/.test(
           url.hostname,
         )
       )
