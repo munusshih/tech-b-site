@@ -1,4 +1,5 @@
 ---
+import { projectLink } from "@/lib/project-links";
 import FileViewer from "@/components/FileViewer.astro";
 import CreditList from "@/components/CreditList.astro";
 import { getAssignmentWeek } from "@/lib/year-data";
@@ -17,18 +18,18 @@ const {
   structuredCredits = false,
 } = Astro.props as Props;
 
-// Build a flat list of src strings for media files
-let files: string[] = [];
-if (entry?.processedFiles?.length) {
-  files = entry.processedFiles
-    .map((f: any) => f?.local || f?.thumbnail || f?.original)
-    .filter(Boolean);
-} else if (entry?.uploadedFiles) {
-  files = String(entry.uploadedFiles)
-    .split(",")
-    .map((s: string) => s.trim())
-    .filter(Boolean);
-}
+const media = entry?.processedFiles?.length
+  ? entry.processedFiles.map((file: any) => typeof file === "string"
+      ? { src: file, original: file }
+      : { src: file.local || file.thumbnail || file.original, original: file.local || file.original })
+  : String(entry?.uploadedFiles || "").split(",").map((url) => ({ src: url.trim(), original: url.trim() }));
+const files = Array.from(new Map<string, { src: string; original: string }>(
+  media.filter((f: any) => f.src && f.original && /^(https?:\/\/|\/student-files\/)/i.test(f.original))
+       .map((f: any) => [f.original, f])
+).values());
+const links: string[] = (entry.linkToWorks?.length ? entry.linkToWorks : [entry.linkToWork])
+  .filter((url: string) => /^https?:\/\//i.test(url));
+const galleryId = [entry.studentId, entry.timestamp, entry.assignmentTitle].join("-").replace(/[^a-z0-9-]/gi, "-");
 
 // Extract week number from assignmentTitle (e.g., 'week-3 ...' or 'Week 3 ...')
 function getWeekLabel(title) {
@@ -60,7 +61,7 @@ function getWeekLabel(title) {
               class="pager-dot"
               data-index={i}
               role="tab"
-              aria-controls={`slide-${i}`}
+              aria-controls={`${galleryId}-slide-${i}`}
               aria-selected={i === 0 ? "true" : "false"}
             >
               {i + 1}
@@ -72,16 +73,16 @@ function getWeekLabel(title) {
           role="group"
           aria-label="Project media gallery"
         >
-          {files.map((src, i) => (
+          {files.map(({ src, original }, i) => (
             <div
-              id={`slide-${i}`}
+              id={`${galleryId}-slide-${i}`}
               class="swiper-slide"
               key={i}
               aria-roledescription="slide"
               aria-label={`Slide ${i + 1} of ${files.length}`}
             >
               <FileViewer
-                src={src}
+                src={src} original={original}
                 alt={`Project file ${i + 1}`}
                 compact={compactMedia}
               />
@@ -97,7 +98,7 @@ function getWeekLabel(title) {
         ]}
       >
         <FileViewer
-          src={files[0]}
+          src={files[0].src} original={files[0].original}
           alt="Project file 1"
           compact={compactMedia}
         />
@@ -106,39 +107,18 @@ function getWeekLabel(title) {
   }
 
   {
-    Array.isArray(entry.linkToWorks) && entry.linkToWorks.length > 0 ? (
-      entry.linkToWorks.length === 1 ? (
-        <a
-          href={entry.linkToWorks[0]}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="!underline underline-offset-2 mb-4 inline-block"
-        >
-          Live Demo
-        </a>
-      ) : (
-        <div class="links-list mb-4">
-          {entry.linkToWorks.map((u: string, i: number) => (
-            <a
-              href={u}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="!underline underline-offset-2 mr-3 inline-block"
-            >
-              Live Demo {i + 1}
+    links.length ? (
+      <div class="links-list mb-4">
+        {links.map((url, index) => {
+          const link = projectLink(url);
+          return link.href ? (
+            <a href={link.href} target="_blank" rel="noopener noreferrer"
+              class="!underline underline-offset-2 mr-3 inline-block">
+              {link.label || (links.length > 1 ? `Live Demo ${index + 1}` : "Live Demo")}
             </a>
-          ))}
-        </div>
-      )
-    ) : entry.linkToWork && /^https?:\/\//i.test(entry.linkToWork) ? (
-      <a
-        href={entry.linkToWork}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="!underline underline-offset-2 mb-4 inline-block"
-      >
-        Live Demo
-      </a>
+          ) : <span class="text-sm">{link.label}</span>;
+        })}
+      </div>
     ) : entry.linkToWorkRaw?.trim() ? (
       <p class="opacity-75 text-sm mb-4">{`> ${entry.linkToWorkRaw}`}</p>
     ) : null
@@ -467,7 +447,10 @@ function getWeekLabel(title) {
 
     const goTo = (i) => {
       index = (i + slides.length) % slides.length;
-      track.scrollTo({ left: index * slideWidth, behavior: "smooth" });
+      track.scrollTo({ left: index * slideWidth, behavior: autoplay ? "smooth" : "instant" });
+      track.querySelectorAll("video,audio").forEach((media) => {
+        if (!slides[index].contains(media)) media.pause();
+      });
       setActivePager();
     };
 
@@ -501,11 +484,18 @@ function getWeekLabel(title) {
     let isDown = false;
     let startX = 0;
     let startScrollLeft = 0;
+    // Let native links and media controls receive their own clicks.
+    let dragged = false;
+    track.addEventListener("click", (event) => {
+      if (dragged) { event.preventDefault(); dragged = false; }
+    }, true);
     track.addEventListener("pointerdown", (e) => {
+      dragged = false;
+      if (e.target.closest("video,audio,iframe,.file-download")) return;
       isDown = true;
       startX = e.clientX;
       startScrollLeft = track.scrollLeft;
-      track.setPointerCapture(e.pointerId);
+
       track.classList.add("dragging");
       track.style.userSelect = "none";
       autoplay = false;
@@ -513,6 +503,9 @@ function getWeekLabel(title) {
     track.addEventListener("pointermove", (e) => {
       if (!isDown) return;
       const dx = e.clientX - startX;
+      if (Math.abs(dx) < 5 && !dragged) return;
+      dragged = true;
+      if (!track.hasPointerCapture(e.pointerId)) track.setPointerCapture(e.pointerId);
       track.scrollLeft = startScrollLeft - dx;
       e.preventDefault();
     });
@@ -549,7 +542,7 @@ function getWeekLabel(title) {
 
     // Autoplay loop
     setInterval(() => {
-      if (!autoplay) return;
+      if (!autoplay || Array.from(track.querySelectorAll("video,audio")).some((media) => !media.paused)) return;
       goTo(index + 1);
     }, delay);
 

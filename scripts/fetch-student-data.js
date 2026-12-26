@@ -4,8 +4,7 @@ import { promises as fs } from "fs";
 import {
   existsSync,
   mkdirSync,
-  readdirSync,
-  unlinkSync,
+  readFileSync,
   writeFileSync,
 } from "fs";
 import path from "path";
@@ -14,34 +13,9 @@ import { loadCourseConfig, projectRoot } from "./course-config.js";
 import { fetchOpenSheetRows } from "./opensheet.js";
 import { Buffer } from "buffer";
 import sharp from "sharp";
-import { execFile } from "child_process";
-import { promisify } from "util";
 
-const execFileAsync = promisify(execFile);
-
-async function convertMovToMp4(inputPath) {
-  const outputPath = inputPath.replace(/\.mov$/i, ".mp4");
-  try {
-    await execFileAsync("ffmpeg", [
-      "-y",
-      "-i",
-      inputPath,
-      "-c:v",
-      "libx264",
-      "-pix_fmt",
-      "yuv420p",
-      "-movflags",
-      "+faststart",
-      "-c:a",
-      "aac",
-      outputPath,
-    ]);
-    await fs.unlink(inputPath);
-    return outputPath;
-  } catch {
-    return inputPath;
-  }
-}
+import { detectFileTypeFromBuffer } from "./media-types.js";
+import { validFile } from "./work-files.js";
 
 // -----------------------------------------------------------------------------
 // Utilities: Extract and normalize http/https links from messy text
@@ -100,7 +74,7 @@ function emailIdentifier(email) {
 
 // Helper functions for Google Drive file processing
 function extractGoogleDriveFileId(url) {
-  // Extract file ID from various Google Drive URL formats
+  if (!/^https?:\/\/drive\.google\.com\//i.test(url)) return null;
   const patterns = [
     /\/file\/d\/([a-zA-Z0-9-_]+)/,
     /[?&]id=([a-zA-Z0-9-_]+)/,
@@ -124,147 +98,45 @@ function getGoogleDriveEmbedUrl(fileId) {
   return `https://drive.google.com/file/d/${fileId}/preview`;
 }
 
-function getAlternativeGoogleDriveUrls(fileId) {
-  // Return multiple URL formats to try
-  return [
+// Only cache the actual file. A Drive preview can be a still image of a video or PDF.
+async function downloadFile(fileId, directory, fetchFn) {
+  const response = await fetchFn(
     `https://drive.google.com/uc?export=download&id=${fileId}`,
-    `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`,
-    `https://drive.google.com/thumbnail?id=${fileId}&sz=w400`,
-    `https://lh3.googleusercontent.com/d/${fileId}=w800`,
-    `https://drive.google.com/file/d/${fileId}/view`,
-  ];
+    { signal: AbortSignal.timeout(60000) },
+  );
+  if (!response.ok || response.headers.get("content-type")?.includes("text/html"))
+    throw new Error("Drive returned an error page");
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const ext = detectFileTypeFromBuffer(bytes);
+  if (!ext) throw new Error("Unsupported upload");
+  const filename = "drive-" + fileId + (ext === ".heic" ? ".jpg" : ext);
+  const target = path.join(directory, filename);
+  const staging = target + ".partial";
+  try {
+    if (ext === ".heic") await sharp(bytes).rotate().jpeg({ quality: 90 }).toFile(staging);
+    else await fs.writeFile(staging, bytes);
+    await fs.rename(staging, target);
+  } finally {
+    await fs.rm(staging, { force: true });
+  }
+  return filename;
 }
 
-// Download file from URL with multiple fallback attempts and content-based file type detection
-async function downloadFile(fileId, filepath, fetchFn) {
-  const urls = getAlternativeGoogleDriveUrls(fileId);
-
-  for (const url of urls) {
-    try {
-      const response = await fetchFn(url);
-
-      if (!response.ok) {
-        continue; // Try next URL
+// A response can be resubmitted or reordered. Only an exact Drive ID owns a cache entry.
+function previousUploads(rows, publicBase) {
+  const names = new Map();
+  const claimed = new Map();
+  for (const row of rows) {
+    for (const file of row.processedFiles ?? []) {
+      if (!file.fileId || !file.local || path.posix.dirname(file.local) !== publicBase) continue;
+      if (claimed.has(file.local) && claimed.get(file.local) !== file.fileId) {
+        throw new Error("Ambiguous saved upload: " + file.local);
       }
-
-      // Handle both node-fetch and browser fetch APIs
-      let buffer;
-      if (response.arrayBuffer) {
-        // Node.js environment with node-fetch
-        const arrayBuffer = await response.arrayBuffer();
-        buffer = Buffer.from(arrayBuffer);
-      } else if (response.buffer) {
-        // Older node-fetch versions
-        buffer = await response.buffer();
-      } else {
-        continue; // Try next URL
-      }
-
-      // Check if we got actual file data (not an error page)
-      if (buffer.length > 1000) {
-        const contentType = response.headers?.get?.("content-type") || "";
-        const textStart = buffer
-          .slice(0, 200)
-          .toString("utf8")
-          .trimStart()
-          .toLowerCase();
-        const isHtmlResponse =
-          contentType.includes("text/html") ||
-          textStart.startsWith("<!doctype html") ||
-          textStart.startsWith("<html");
-
-        if (isHtmlResponse) {
-          continue;
-        }
-
-        // Detect file type from content
-        const detectedExt = detectFileTypeFromBuffer(buffer);
-        if (detectedExt) {
-          // Update filepath with correct extension
-          const basePath = filepath.replace(/\.[^.]+$/, "");
-          const browserExt = detectedExt === ".heic" ? ".jpg" : detectedExt;
-          const correctFilepath = basePath + browserExt;
-          if (detectedExt === ".heic") {
-            await sharp(buffer)
-              .rotate()
-              .jpeg({ quality: 90 })
-              .toFile(correctFilepath);
-          } else {
-            await fs.writeFile(correctFilepath, buffer);
-          }
-          const actualPath =
-            detectedExt === ".mov"
-              ? await convertMovToMp4(correctFilepath)
-              : correctFilepath;
-          return { success: true, actualPath };
-        }
-      }
-    } catch {
-      // Continue to next URL
-      continue;
+      claimed.set(file.local, file.fileId);
+      names.set(file.fileId, path.basename(file.local));
     }
   }
-
-  return { success: false, actualPath: null };
-}
-
-// Detect file type from buffer content (magic numbers/signatures)
-function detectFileTypeFromBuffer(buffer) {
-  // Check first few bytes for file signatures
-  const firstBytes = buffer.slice(0, 20);
-
-  // Image formats
-  if (firstBytes[0] === 0xff && firstBytes[1] === 0xd8) return ".jpg"; // JPEG
-  if (
-    firstBytes[0] === 0x89 &&
-    firstBytes[1] === 0x50 &&
-    firstBytes[2] === 0x4e &&
-    firstBytes[3] === 0x47
-  )
-    return ".png"; // PNG
-  if (
-    firstBytes[0] === 0x47 &&
-    firstBytes[1] === 0x49 &&
-    firstBytes[2] === 0x46
-  )
-    return ".gif"; // GIF
-  if (
-    firstBytes.slice(0, 4).toString() === "RIFF" &&
-    firstBytes.slice(8, 12).toString() === "WEBP"
-  )
-    return ".webp"; // WebP
-
-  if (firstBytes.slice(4, 8).toString() === "ftyp") {
-    const brand = firstBytes.slice(8, 12).toString().toLowerCase();
-    if (
-      ["heic", "heix", "hevc", "heim", "heis", "mif1", "msf1"].includes(brand)
-    )
-      return ".heic";
-  }
-
-  // SVG (text-based, check for SVG tag)
-  const textStart = buffer.slice(0, 100).toString("utf8").toLowerCase();
-  if (
-    textStart.includes("<svg") ||
-    (textStart.includes("<?xml") && textStart.includes("svg"))
-  )
-    return ".svg";
-
-  // Video formats
-  if (firstBytes.slice(4, 8).toString() === "ftyp") {
-    const brand = firstBytes.slice(8, 12).toString();
-    if (brand.includes("mp4") || brand.includes("isom")) return ".mp4";
-    if (brand.includes("qt")) return ".mov";
-  }
-
-  // PDF
-  if (firstBytes.slice(0, 4).toString() === "%PDF") return ".pdf";
-
-  // ZIP/compressed files
-  if (firstBytes[0] === 0x50 && firstBytes[1] === 0x4b) return ".zip";
-
-  // Default to null if we can't detect
-  return null;
+  return names;
 }
 
 async function processStudentFiles(
@@ -272,7 +144,9 @@ async function processStudentFiles(
   fetchFn,
   downloadsDir,
   publicBase,
+  previous = [],
 ) {
+  const saved = previousUploads(previous, publicBase);
   // Ensure downloads directory exists
   if (!existsSync(downloadsDir)) {
     mkdirSync(downloadsDir, { recursive: true });
@@ -310,112 +184,37 @@ async function processStudentFiles(
       if (!fileId) {
         // Keep original URL if we can't extract file ID
         localFilePaths.push(url);
-        processedUrls.push(url);
+        processedUrls.push({ original: url, local: null });
         continue;
       }
 
       totalFiles++;
 
-      // Create a filename: studentId-assignmentWeek-fileIndex.ext
-      const assignmentWeek = entry.assignmentTitle
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "-");
-      const baseFilename = `${entry.studentId}-${assignmentWeek}-${i + 1}`;
-
-      // Check if any file with this base name already exists
-      const existingFiles = existsSync(downloadsDir)
-        ? readdirSync(downloadsDir)
-        : [];
-      const existingFile = existingFiles.find((file) =>
-        file.startsWith(baseFilename + "."),
-      );
-
-      let downloaded = false;
-
-      if (existingFile) {
-        const existingPath = path.join(downloadsDir, existingFile);
-        const browserSafePath = existingFile.toLowerCase().endsWith(".mov")
-          ? await convertMovToMp4(existingPath)
-          : existingPath;
-        const browserSafeFile = path.basename(browserSafePath);
-        // File already exists, use it
-        process.stdout.write(
-          `   ✓ File ${i + 1}/${urls.length}: ${browserSafeFile} (cached)\n`,
-        );
-        const localUrl = `${publicBase}/${browserSafeFile}`;
-        localFilePaths.push(localUrl);
-        downloaded = true;
+      let filename = saved.get(fileId);
+      if (filename && validFile(path.join(downloadsDir, filename))) {
         skippedFiles++;
       } else {
-        // Try to download with content-based file type detection
-        process.stdout.write(
-          `   ⬇️  Downloading file ${i + 1}/${urls.length}...`,
-        );
-        const tempFilepath = path.join(downloadsDir, baseFilename + ".tmp");
-
-        const downloadResult = await downloadFile(
-          fileId,
-          tempFilepath,
-          fetchFn,
-        );
-
-        if (downloadResult.success && downloadResult.actualPath) {
-          // Verify the file was downloaded and has content
-          try {
-            const stats = await fs.stat(downloadResult.actualPath);
-            if (existsSync(downloadResult.actualPath) && stats.size > 0) {
-              // Get the actual filename from the path
-              const actualFilename = path.basename(downloadResult.actualPath);
-              process.stdout.write(` ✅ ${actualFilename}\n`);
-              const localUrl = `${publicBase}/${actualFilename}`;
-              localFilePaths.push(localUrl);
-              downloadedFiles++;
-              downloaded = true;
-
-              // Clean up temp file if it's different from actual path
-              if (
-                existsSync(tempFilepath) &&
-                tempFilepath !== downloadResult.actualPath
-              ) {
-                unlinkSync(tempFilepath);
-              }
-            } else {
-              process.stdout.write(` ❌ Failed (empty file)\n`);
-              // Clean up failed download
-              if (existsSync(downloadResult.actualPath))
-                unlinkSync(downloadResult.actualPath);
-              if (existsSync(tempFilepath)) unlinkSync(tempFilepath);
-            }
-          } catch (error) {
-            process.stdout.write(` ❌ Failed (${error.message})\n`);
-            // Clean up failed download
-            if (existsSync(downloadResult.actualPath))
-              unlinkSync(downloadResult.actualPath);
-            if (existsSync(tempFilepath)) unlinkSync(tempFilepath);
-          }
-        } else {
-          process.stdout.write(` ❌ Failed\n`);
+        try {
+          filename = await downloadFile(fileId, downloadsDir, fetchFn);
+          downloadedFiles++;
+        } catch (error) {
+          filename = null;
+          console.warn(`Unable to save file ${i + 1}: ${error.message}`);
         }
       }
-
-      if (!downloaded) {
-        // Keep thumbnail URL as fallback
-        const thumbnailUrl = getGoogleDriveThumbnailUrl(fileId);
-        localFilePaths.push(thumbnailUrl);
-        process.stdout.write(
-          `   ⚠️  Using fallback URL for file ${i + 1}/${urls.length}\n`,
-        );
-      }
+      if (filename) saved.set(fileId, filename);
+      const local = filename ? `${publicBase}/${filename}` : null;
+      localFilePaths.push(local || getGoogleDriveThumbnailUrl(fileId));
 
       // Also store processed URLs for flexibility
       const embedUrl = getGoogleDriveEmbedUrl(fileId);
       const thumbnailUrl = getGoogleDriveThumbnailUrl(fileId);
       processedUrls.push({
         original: url,
-        fileId: fileId,
+        fileId,
         thumbnail: thumbnailUrl,
         embed: embedUrl,
-        local: downloaded ? localFilePaths[localFilePaths.length - 1] : null,
+        local,
       });
     }
 
@@ -500,6 +299,9 @@ async function fetchStudentData() {
     );
 
     // Tech B uses a generic online-work label rather than Tech A's sketch label.
+    if (!validRows.length && existsSync(outputFile) && JSON.parse(readFileSync(outputFile, "utf8")).length)
+      throw new Error("Refusing to replace saved student work with an empty response");
+
     const studentData = validRows.map((row) => {
       const email = String(row["Email Address"]).trim().toLowerCase();
       const studentId = studentEmailToId[email] || emailIdentifier(email);
@@ -573,6 +375,7 @@ async function fetchStudentData() {
           fetchFn,
           downloadsDir,
           publicBase,
+          existsSync(outputFile) ? JSON.parse(readFileSync(outputFile, "utf8")) : [],
         );
 
     // Ensure output directory exists
@@ -629,4 +432,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 }
 
 // Export the function for potential use as a module
-export { fetchStudentData };
+export { fetchStudentData, processStudentFiles };

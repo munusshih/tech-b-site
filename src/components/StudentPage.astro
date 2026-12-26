@@ -99,6 +99,13 @@ const studentEntries = getStudentDataByEmail(
 </Layout>
 
 <style>
+  .assignments-grid, .assignments-grid > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 1023px) {
+    .assignments-grid { grid-template-columns: minmax(0, 1fr); }
+  }
   .assignment-card {
     transition:
       transform 0.2s ease,

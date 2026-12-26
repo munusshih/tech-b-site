@@ -36,6 +36,9 @@ jobs:
       - name: Pull notebook responses
         run: npm run sync
 
+      - name: Check saved files and project links
+        run: npm run media:check && npm run check:links
+
       - name: Verify the refreshed site
         run: npm run build:static
 

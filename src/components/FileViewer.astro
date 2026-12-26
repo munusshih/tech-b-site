@@ -1,185 +1,86 @@
 ---
+import { existsSync } from "node:fs";
+
 export interface Props {
   src: string;
   alt: string;
   className?: string;
   style?: string;
   compact?: boolean;
+  original?: string;
 }
 
-const { src, alt, className = "", style = "", compact = false } = Astro.props;
-
-// Determine file type from URL
-function getFileType(url: string): string {
-  // Extract file extension from URL
-  let extension = "";
-
-  // Handle local files
-  if (url.startsWith("/student-files/")) {
-    const match = url.match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
-    extension = match ? match[1].toLowerCase() : "";
-  }
-  // Handle Google Drive URLs - try to determine from URL patterns
-  else if (url.includes("drive.google.com")) {
-    // For Google Drive, we'll default to image and let the browser handle it
-    extension = "image";
-  }
-  // Handle other URLs
-  else {
-    const match = url.match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
-    extension = match ? match[1].toLowerCase() : "";
-  }
-
-  // Categorize file types
-  const imageTypes = ["jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "ico"];
-  const videoTypes = ["mp4", "webm", "ogg", "mov", "avi", "mkv"];
-  const audioTypes = ["mp3", "wav", "ogg", "aac", "m4a"];
-  const documentTypes = ["pdf", "doc", "docx", "txt", "rtf"];
-  const codeTypes = ["js", "ts", "html", "css", "json", "md"];
-
-  if (imageTypes.includes(extension)) return "image";
-  if (videoTypes.includes(extension)) return "video";
-  if (audioTypes.includes(extension)) return "audio";
-  if (documentTypes.includes(extension)) return "document";
-  if (codeTypes.includes(extension)) return "code";
-
-  return "file";
-}
-
-const fileType = getFileType(src);
+const { src, alt, className = "", style = "", compact = false, original = src } = Astro.props;
+const local = src.startsWith("/student-files/") && !src.includes("..");
+const variant = (suffix: string) => local && existsSync("public" + src + suffix) ? src + suffix : undefined;
+const extension = src.split(/[?#]/)[0].split(".").pop()?.toLowerCase() ?? "";
+const drive = /^https:\/\/drive\.google\.com\//i.test(src) ? new URL(src) : null;
+const id = drive?.pathname.match(/\/file\/d\/([\w-]+)/)?.[1] ?? drive?.searchParams.get("id");
+const image = id
+  ? "https://drive.google.com/thumbnail?sz=w1600&id=" + encodeURIComponent(id)
+  : /^(jpe?g|png|gif|webp|svg|bmp|ico|avif)$/.test(extension) ? variant(".preview.webp") ?? src : null;
+const video = /^(mp4|webm|mov|avi|mkv)$/.test(extension);
+const audio = /^(mp3|wav|ogg|aac|m4a)$/.test(extension);
+const pdf = local && extension === "pdf";
 ---
-
-<div
-  class:list={["file-viewer", className, { "file-viewer--compact": compact }]}
-  style={style}
->
-  {
-    fileType === "image" && (
+<div class:list={["file-viewer", className, { "file-viewer--compact": compact }]} style={style}>
+  {image ? (
+    <a class="file-image" href={original} target="_blank" rel="noopener noreferrer" title="Open original file">
       <img
-        src={src}
-        alt={alt}
-        class="w-full h-auto block"
-        loading="lazy"
-        style=""
+        src={image}
+        data-original={image !== original && local ? original : undefined}
+        onerror="if(this.dataset.original){const url=this.dataset.original;delete this.dataset.original;this.src=url}else{this.nextElementSibling.hidden=false;this.remove()}"
+        alt={alt} loading="lazy" decoding="async" draggable="false"
       />
-    )
-  }
-
-  {
-    fileType === "video" && (
-      <video
-        controls
-        autoplay
-        muted
-        loop
-        class="w-full h-auto rounded border border-white/20"
-        style=""
-        preload="metadata"
-      >
-        <source src={src} />
-        <track kind="captions" src="" label="No captions available" default />
-        <p class="text-sm opacity-70">
-          Your browser doesn't support video playback.
-          <a
-            href={src}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-blue-400 hover:text-blue-300 underline"
-          >
-            Download the video
-          </a>
-        </p>
-      </video>
-    )
-  }
-
-  {
-    fileType === "audio" && (
-      <div class="audio-player bg-white/5 rounded border border-white/20 p-4">
-        <audio controls class="w-full">
-          <source src={src} />
-          <track kind="captions" src="" label="No captions available" default />
-          <p class="text-sm opacity-70">
-            Your browser doesn't support audio playback.
-            <a
-              href={src}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-blue-400 hover:text-blue-300 underline"
-            >
-              Download the audio
-            </a>
-          </p>
-        </audio>
-      </div>
-    )
-  }
-
-  {
-    fileType === "document" && src.toLowerCase().match(/\.pdf(?:\?|$)/) ? (
-      <iframe class="document-preview" src={src} title={alt} loading="lazy" />
-    ) : fileType === "document" ||
-      fileType === "code" ||
-      fileType === "file" ? (
-      <a
-        class="file-download"
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open or download {alt}
+      <span hidden>Preview unavailable. Open original file ↗</span>
+    </a>
+  ) : (
+    <>
+      {video && <video controls playsinline preload="none" poster={variant(".poster.jpg")} src={variant(".play.mp4") ?? src} aria-label={alt} />}
+      {audio && <audio controls preload="none" src={src} aria-label={alt} />}
+      {pdf && <iframe src={src} title={alt} loading="lazy" />}
+      <a class="file-download" href={original} target="_blank" rel="noopener noreferrer">
+        {video || audio || pdf ? "Open original file" : "Open or download " + alt} ↗
       </a>
-    ) : null
-  }
+    </>
+  )}
 </div>
-
 <style>
   .file-viewer {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     width: 100%;
     height: 500px;
+    min-height: 0;
   }
-
-  .file-viewer img {
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .file-viewer--compact {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .file-viewer--compact img,
-  .file-viewer--compact video {
+  .file-viewer--compact { height: 100%; overflow: hidden; }
+  .file-image {
+    display: grid;
+    place-items: center;
     width: 100%;
-    max-width: 100%;
     height: 100%;
+    min-height: 0;
+    cursor: zoom-in;
+  }
+  .file-image img, video, iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
     max-height: 100%;
     object-fit: contain;
-  }
-
-  .audio-player audio {
-    min-width: 300px;
-  }
-
-  .document-preview {
     border: 0;
-    width: 100%;
-    height: 100%;
   }
-
+  .file-image img { position: absolute; inset: 0; }
+  .file-image { position: relative; }
+  audio { max-width: 100%; }
   .file-download {
-    margin: auto;
+    flex: none;
+    padding-block: 0.35rem;
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-
-  @media (max-width: 768px) {
-    .audio-player audio {
-      min-width: 100%;
-    }
+    font-size: 0.85rem;
   }
 </style>
